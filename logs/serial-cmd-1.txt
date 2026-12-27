@@ -1,0 +1,7 @@
+echo SERIAL_BEGIN
+uname -r; uptime
+systemctl is-system-running; systemctl --failed --no-legend --plain | head -20
+systemctl is-active sshd; systemctl status sshd --no-pager -n 8 2>&1 | tail -12
+ip -br a | head -10
+ls /lib/modules
+journalctl -b --no-pager -p err | tail -8

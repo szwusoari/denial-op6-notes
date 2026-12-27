@@ -1,0 +1,34 @@
+﻿=== NOW ===
+2026-12-26T13:13:41+08:00
+ 13:13:41 up 2 min,  1 user,  load average: 0.35, 0.29, 0.11
+2026-12-26 13:11:32
+=== SYSTEM ===
+running
+failed=0
+Startup finished in 3.368s (kernel) + 4.369s (userspace) = 7.737s 
+graphical.target reached after 4.356s in userspace.
+=== BATTERY ===
+capacity=25
+voltage_now=3954000
+current_now=1048000
+charge_now=178000
+charge_full=1457000
+charge_full_design=3300000
+status=Charging
+=== MEM/DSK ===
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       1.2Gi       6.1Gi       220Mi       666Mi       6.2Gi
+/dev/sda17       78G  9.5G   68G  13% /
+=== ERRORS ===
+dpu_errors=0
+Dec 26 12:33:28 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX9 MUX has no paths
+Dec 26 12:33:28 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX10 MUX has no paths
+Dec 26 12:33:28 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX11 MUX has no paths
+Dec 26 12:33:28 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX11 INP1 MUX has no paths
+Dec 26 12:33:28 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX13 MUX has no paths
+Dec 26 12:33:28 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX13 INP1 MUX has no paths
+Dec 26 12:33:32 OnePlus6 kernel:  MultiMedia1: ASoC: no backend DAIs enabled for MultiMedia1, possibly missing ALSA mixer-based routing or UCM profile
+Dec 26 12:33:33 OnePlus6 neard[720]: Could not get Bluetooth default adapter Method "DefaultAdapter" with signature "" on interface "org.bluez.Manager" doesn't exist
+=== PACMAN ===
+-rw-r--r-- 1 root root 47091 Dec 25 23:25 /var/log/pacman.log
+

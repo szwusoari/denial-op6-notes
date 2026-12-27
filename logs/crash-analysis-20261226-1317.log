@@ -1,0 +1,59 @@
+﻿=== BOOT -2 12:29:30..12:32:15 ===
+2026-12-26T12:31:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=119 clock_by_motion=true dart_frames=DSI-1=3 shell_moved_draws=DSI-1=3
+2026-12-26T12:32:13+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=73 clock_by_motion=true dart_frames=DSI-1=2 shell_moved_draws=DSI-1=2
+=== BOOT -2 lock/sleep keywords ===
+2026-12-26T01:06:03+08:00 OnePlus6 systemd[1]: Started Inhibit sleep while a USB data host is connected.
+2026-12-26T01:06:03+08:00 OnePlus6 systemd[1]: Started Denial Clock: hardware RTC wake helper for s2idle alarms.
+2026-12-26T01:06:03+08:00 OnePlus6 systemd-logind[729]: New session '1' of user 'wusoari' with class 'user' and type 'wayland'.
+2026-12-26T01:06:03+08:00 OnePlus6 systemd-logind[729]: New session '2' of user 'wusoari' with class 'manager' and type 'unspecified'.
+2026-12-26T01:06:04+08:00 OnePlus6 systemd-logind[729]: New session '3' of user 'root' with class 'user-early' and type 'tty'.
+2026-12-26T01:06:04+08:00 OnePlus6 systemd-logind[729]: New session '4' of user 'root' with class 'manager-early' and type 'unspecified'.
+2026-12-26T01:06:04+08:00 OnePlus6 rtkit-daemon[988]: Handling system-suspend using logind.
+2026-12-26T01:06:05+08:00 OnePlus6 denial-session[1011]:  INFO denial_kms::egl_context: created hardware GLES context role="screencopy" version="3.2"
+2026-12-26T01:06:05+08:00 OnePlus6 denial-session[1011]:  INFO denial_system_controls: logind sleep block inhibitor changed inhibited=true
+2026-12-26T01:06:05+08:00 OnePlus6 denial-session[1011]:  INFO deniald::dpms: configured automatic inactivity policy dpms_timeout_seconds=900 suspend_mode="system-default" idle_sleep=Suspend power_button_action=Dpms
+2026-12-26T01:06:05+08:00 OnePlus6 denial-portal[1106]: 2026-12-25T17:06:05.771841Z  INFO serving screensaver inhibitors name="org.freedesktop.ScreenSaver"
+2026-12-26T01:06:05+08:00 OnePlus6 denial-session[1011]:  INFO deniald::dpms: configured automatic inactivity policy dpms_timeout_seconds=1800 suspend_mode="deep" idle_sleep=Suspend power_button_action=Dpms
+2026-12-26T01:06:05+08:00 OnePlus6 denial-session[1011]:  INFO deniald::dpms: configured automatic inactivity policy dpms_timeout_seconds=1800 suspend_mode="deep" idle_sleep=Suspend power_button_action=Dpms
+2026-12-26T01:06:20+08:00 OnePlus6 denial-session[1011]:  INFO denial_system_controls: logind sleep block inhibitor changed inhibited=false
+2026-12-26T11:28:05+08:00 OnePlus6 denial-session[1011]:  INFO denial_system_controls: logind sleep block inhibitor changed inhibited=true
+2026-12-26T11:28:15+08:00 OnePlus6 denial-session[1011]:  INFO denial_system_controls: logind sleep block inhibitor changed inhibited=false
+2026-12-26T11:58:57+08:00 OnePlus6 usb-sleep-inhibit[783]: usb-sleep-inhibit: USB data active, holding sleep inhibitor
+2026-12-26T11:58:57+08:00 OnePlus6 denial-session[1011]:  INFO denial_system_controls: logind sleep block inhibitor changed inhibited=true
+2026-12-26T11:59:11+08:00 OnePlus6 usb-sleep-inhibit[783]: usb-sleep-inhibit: USB data inactive, released sleep inhibitor
+2026-12-26T11:59:11+08:00 OnePlus6 denial-session[1011]:  INFO denial_system_controls: logind sleep block inhibitor changed inhibited=false
+2026-12-26T11:59:11+08:00 OnePlus6 systemd-logind[729]: Session 3 logged out. Waiting for processes to exit.
+2026-12-26T11:59:11+08:00 OnePlus6 systemd-logind[729]: Removed session 3.
+2026-12-26T11:59:12+08:00 OnePlus6 systemd-logind[729]: New session '10' of user 'root' with class 'user-early' and type 'tty'.
+2026-12-26T11:59:15+08:00 OnePlus6 usb-sleep-inhibit[783]: usb-sleep-inhibit: USB data active, holding sleep inhibitor
+2026-12-26T11:59:15+08:00 OnePlus6 denial-session[1011]:  INFO denial_system_controls: logind sleep block inhibitor changed inhibited=true
+=== BOOT -1 failed units / errors ===
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: arm-smmu 15000000.iommu: FSYNR0 = 003e0021 [S1CBNDX=62 PNU PLVL=1]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: dsi_err_worker: status=2d
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: wcd934x-slim 217:250:1:0: missing qcom,mbhc-buttons-vthreshold-microvolt entry
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT0 MIX2 INP has no paths
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT1 MIX2 INP has no paths
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT2 MIX2 INP has no paths
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT3 MIX2 INP has no paths
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT4 MIX2 INP has no paths
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT7 MIX2 INP has no paths
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX9 MUX has no paths
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX10 MUX has no paths
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX11 MUX has no paths
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX11 INP1 MUX has no paths
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX13 MUX has no paths
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX13 INP1 MUX has no paths
+Dec 26 12:33:25 OnePlus6 kernel: psci: [Firmware Bug]: failed to set PC mode: -3
+Dec 26 12:33:25 OnePlus6 kernel: faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+Dec 26 12:33:25 OnePlus6 kernel: cfg80211: failed to load regulatory.db
+Dec 26 12:33:25 OnePlus6 unknown: [init] audio insmod soundwire-bus: failed
+Dec 26 12:33:25 OnePlus6 unknown: [init] audio insmod snd-soc-rl6231: failed
+Dec 26 12:33:25 OnePlus6 unknown: [init] audio insmod snd-soc-rt5663: failed
+Dec 26 12:33:25 OnePlus6 unknown: [init] audio insmod snd-soc-qcom-common: failed
+Dec 26 12:33:25 OnePlus6 unknown: [init] audio insmod snd-soc-qcom-sdw: failed
+Dec 26 12:33:25 OnePlus6 unknown: [init] audio insmod snd-soc-sdm845: failed
+Dec 26 12:33:25 OnePlus6 systemd[1]: Watchdog running with a hardware timeout of 30s.
+Dec 26 12:33:25 OnePlus6 systemd[1]: Watchdog: reading from /sys/dev/char/241:0/pretimeout_governor
+Dec 26 12:33:25 OnePlus6 systemd[1]: Watchdog running with a pretimeout of 10s with governor 'panic'.
+=== Healthy boot: around journal flush point ===
+

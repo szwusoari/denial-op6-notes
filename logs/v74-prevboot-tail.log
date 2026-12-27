@@ -1,0 +1,35 @@
+﻿=== boots ===
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+ -3 40ad3491c1ef4050a4c601f1a7f433bf Sat 2026-12-26 15:44:55 CST Sat 2026-12-26 15:57:17 CST
+ -2 8911b552ddba4835b3940e6a5ee5e846 Sat 2026-12-26 15:57:13 CST Sun 2026-12-27 12:56:03 CST
+ -1 6707457fe1864c8c90238e6dec93b376 Sun 2026-12-27 12:56:24 CST Sun 2026-12-27 13:04:10 CST
+  0 a858118acac94b048fa1f75fbf935dd1 Sun 2026-12-27 13:04:07 CST Sun 2026-12-27 13:30:07 CST
+=== previous boot last 12 ===
+2026-12-27T13:04:00+08:00 OnePlus6 denial-session[998]:  INFO deniald::frame_scheduler: shell frame clock interval_s=60 clock_by_motion=true dart_frames=DSI-1=4 shell_moved_draws=DSI-1=3
+2026-12-27T13:04:00+08:00 OnePlus6 kernel: [drm:_dpu_encoder_phys_cmd_wait_for_ctl_start:663] [dpu error]enc35 intf1 ctl start interrupt wait failed
+2026-12-27T13:04:00+08:00 OnePlus6 kernel: [drm:dpu_kms_wait_for_commit_done:529] [dpu error]wait for commit done returned -22
+2026-12-27T13:04:09+08:00 OnePlus6 denial-session[998]:  INFO deniald::frame_scheduler: shell animation start rest_ms=219 waits=0 dart=DSI-1@-8.3>11.7 moved= presented=DSI-1[11.7/55.0]
+2026-12-27T13:04:09+08:00 OnePlus6 kernel: [drm:_dpu_encoder_phys_cmd_wait_for_ctl_start:663] [dpu error]enc35 intf1 ctl start interrupt wait failed
+2026-12-27T13:04:09+08:00 OnePlus6 kernel: [drm:dpu_kms_wait_for_commit_done:529] [dpu error]wait for commit done returned -22
+2026-12-27T13:04:09+08:00 OnePlus6 kernel: [drm:dpu_encoder_frame_done_timeout:2915] [dpu error]enc35 frame done timeout
+2026-12-27T13:04:09+08:00 OnePlus6 kernel: [drm:_dpu_encoder_phys_cmd_handle_ppdone_timeout.isra.0] *ERROR* id:35 pp:0 kickoff timeout 2 cnt 1 koff_cnt 1
+2026-12-27T13:04:09+08:00 OnePlus6 kernel: [drm:dpu_encoder_phys_cmd_wait_for_tx_complete] *ERROR* failed wait_for_idle: id:35 ret:-110 intf:1
+2026-12-27T13:04:09+08:00 OnePlus6 kernel: [drm:dpu_kms_wait_for_commit_done:529] [dpu error]wait for commit done returned -110
+2026-12-27T13:04:10+08:00 OnePlus6 kernel: [drm:_dpu_encoder_phys_cmd_wait_for_ctl_start:663] [dpu error]enc35 intf1 ctl start interrupt wait failed
+2026-12-27T13:04:10+08:00 OnePlus6 kernel: [drm:dpu_kms_wait_for_commit_done:529] [dpu error]wait for commit done returned -22
+=== previous boot last kernel lines ===
+2026-12-27T13:04:09+08:00 OnePlus6 kernel: [drm:dpu_encoder_frame_done_timeout:2915] [dpu error]enc35 frame done timeout
+2026-12-27T13:04:09+08:00 OnePlus6 kernel: [drm:_dpu_encoder_phys_cmd_handle_ppdone_timeout.isra.0] *ERROR* id:35 pp:0 kickoff timeout 2 cnt 1 koff_cnt 1
+2026-12-27T13:04:09+08:00 OnePlus6 kernel: [drm:dpu_encoder_phys_cmd_wait_for_tx_complete] *ERROR* failed wait_for_idle: id:35 ret:-110 intf:1
+2026-12-27T13:04:09+08:00 OnePlus6 kernel: [drm:dpu_kms_wait_for_commit_done:529] [dpu error]wait for commit done returned -110
+2026-12-27T13:04:10+08:00 OnePlus6 kernel: [drm:_dpu_encoder_phys_cmd_wait_for_ctl_start:663] [dpu error]enc35 intf1 ctl start interrupt wait failed
+2026-12-27T13:04:10+08:00 OnePlus6 kernel: [drm:dpu_kms_wait_for_commit_done:529] [dpu error]wait for commit done returned -22
+=== previous boot warning/err tail ===
+Dec 27 13:04:09 OnePlus6 kernel: [drm:dpu_encoder_frame_done_timeout:2915] [dpu error]enc35 frame done timeout
+Dec 27 13:04:09 OnePlus6 kernel: [drm:_dpu_encoder_phys_cmd_handle_ppdone_timeout.isra.0] *ERROR* id:35 pp:0 kickoff timeout 2 cnt 1 koff_cnt 1
+Dec 27 13:04:09 OnePlus6 kernel: [drm:dpu_encoder_phys_cmd_wait_for_tx_complete] *ERROR* failed wait_for_idle: id:35 ret:-110 intf:1
+Dec 27 13:04:09 OnePlus6 kernel: [drm:dpu_kms_wait_for_commit_done:529] [dpu error]wait for commit done returned -110
+Dec 27 13:04:10 OnePlus6 kernel: [drm:_dpu_encoder_phys_cmd_wait_for_ctl_start:663] [dpu error]enc35 intf1 ctl start interrupt wait failed
+Dec 27 13:04:10 OnePlus6 kernel: [drm:dpu_kms_wait_for_commit_done:529] [dpu error]wait for commit done returned -22
+=== previous boot ath10k/wcd errors tail ===
+

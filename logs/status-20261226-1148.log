@@ -1,0 +1,95 @@
+﻿=== BOOT IMAGE ===
+lrwxrwxrwx 1 root root 11 Dec 26 01:06 /dev/disk/by-partlabel/boot_b -> ../../sde39
+67108864
+7dad42c443548d47e75a7334b18d57778381371ab8484e1b65e113708aab027c  -
+=== DROIDLOOM ===
+droidloomd.service                           disabled        disabled
+phonewave-droidloom.service                  enabled         enabled
+  phonewave-droidloom.service                                                                                                                     loaded    inactive dead      Set Droidloom up for the phone's user
+Droidloom is stopped
+droidloomctl_rc=0
+=== DMAIL ===
+/usr/bin/dmailctl
+total 4
+-rw-r--r-- 1 root root    230 Dec 26 01:06 geoclue-wifi.conf
+srw-rw---- 1 root geoclue   0 Dec 26 01:06 nmea.sock
+# /usr/lib/systemd/system/dmail.service
+[Unit]
+Description=Modem service
+# Where the phone encrypts its data, phonewave-encryption says first whether
+# the PIN is still to come; dmail then starts with the message store closed.
+After=dbus.service phonewave-encryption.service
+Conflicts=ModemManager.service
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/dmail
+# After the PIN, phonewave-encryption reloads dmail to open the message store.
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=15
+StateDirectory=dmail
+StateDirectoryMode=0700
+# The NMEA socket and the Wi-Fi location file for GeoClue. Kept while dmail
+# is stopped, so GeoClue goes on reading the user's choice.
+RuntimeDirectory=dmail
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectControlGroups=yes
+# ProtectKernelModules= without hiding /usr/lib/modules, where the boot
+# image's tail carries the device file.
+CapabilityBoundingSet=~CAP_SYS_MODULE
+Dec 26 01:06:02 OnePlus6 systemd[1]: Starting Modem service...
+Dec 26 01:06:02 OnePlus6 systemd[1]: Started Modem service.
+Dec 26 01:06:02 OnePlus6 dmail[718]: dmail: device file /etc/dmail/device.toml
+Dec 26 01:06:02 OnePlus6 dmail[718]: dmail: NMEA: serving /run/dmail/nmea.sock
+Dec 26 01:06:02 OnePlus6 dmail[718]: dmail: on the system bus
+Dec 26 11:28:06 OnePlus6 dmail[770]: modem-setup: no modem remoteproc
+Dec 26 11:28:06 OnePlus6 dmail[718]: dmail: failed: modem-setup: exit status: 1
+=== DMAIL BINS ===
+dmail /usr/bin/
+dmail /usr/bin/dmail
+dmail /usr/bin/dmailctl
+=== FAILED USER UNIT ===
+× app-geoclue\x2ddemo\x2dagent.desktop.disabled@autostart.service - Geoclue Demo agent
+     Loaded: loaded (/etc/xdg/autostart/geoclue-demo-agent.desktop.disabled; generated)
+     App ID: geoclue-demo-agent.desktop.disabled
+    Drop-In: /usr/lib/systemd/user/app-.service.d
+             └─10-defaults.conf
+     Active: failed (Result: exit-code) since Sat 2026-12-26 01:06:05 CST; 10h ago
+   Duration: 1ms
+ Invocation: 46ebde03c8e84344aeaa5743be00f595
+       Docs: man:systemd-xdg-autostart-generator(8)
+    Process: 1095 ExecCondition=/usr/lib/systemd/systemd-xdg-autostart-condition -- "" GNOME (code=exited, status=0/SUCCESS)
+    Process: 1104 ExecStart=/usr/lib/geoclue-2.0/demos/agent (code=exited, status=127)
+   Main PID: 1104 (code=exited, status=127)
+   Mem peak: 2.4M
+        CPU: 38ms
+
+Dec 26 01:06:05 OnePlus6 systemd[918]: Starting Geoclue Demo agent...
+Dec 26 01:06:05 OnePlus6 systemd[918]: Started Geoclue Demo agent.
+Dec 26 01:06:05 OnePlus6 agent[1104]: /usr/lib/geoclue-2.0/demos/agent: error while loading shared libraries: libnotify.so.4: cannot open shared object file: No such file or directory
+Dec 26 01:06:05 OnePlus6 systemd[918]: app-geoclue\x2ddemo\x2dagent.desktop.disabled@autostart.service: Main process exited, code=exited, status=127/n/a
+Dec 26 01:06:05 OnePlus6 systemd[918]: app-geoclue\x2ddemo\x2dagent.desktop.disabled@autostart.service: Failed with result 'exit-code'.
+=== WARNING TYPES ===
+    152 dwc3 a600000.usb: remote wakeup not configured
+     10 arm-smmu 15000000.iommu: FSYNR0 = 00320021 [S1CBNDX=50 PNU PLVL=1]
+      8 arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0xc88
+      2 arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x880
+      1 wcd934x-slim 217:250:1:0: missing qcom,mbhc-buttons-vthreshold-microvolt entry
+      1 wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT7 MIX2 INP has no paths
+      1 wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT4 MIX2 INP has no paths
+      1 wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT3 MIX2 INP has no paths
+      1 wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT2 MIX2 INP has no paths
+      1 wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT1 MIX2 INP has no paths
+      1 wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT0 MIX2 INP has no paths
+      1 wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX9 MUX has no paths
+      1 wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX13 MUX has no paths
+      1 wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX13 INP1 MUX has no paths
+      1 wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX11 MUX has no paths
+=== OTHER BOOT WARNINGS ===
+

@@ -1,0 +1,17 @@
+--- /opt/pristine-7310/drivers/net/wireless/ath/ath10k/snoc.c	2026-12-25 07:02:31.000000000 +0800
++++ /opt/linux-perpetua-7310/drivers/net/wireless/ath/ath10k/snoc.c	2026-12-25 22:12:02.019827083 +0800
+@@ -1867,6 +1867,14 @@
+ 		goto err_free_irq;
+ 	}
+ 
++	/* WCN3990 must be powered before WLFW can answer; the in-tree path
++	 * only powers it after the ROM reported FW_READY. */
++	ret = ath10k_hw_power_on(ar);
++	if (ret)
++		ath10k_warn(ar, "early power on failed: %d\n", ret);
++	else
++		ath10k_info(ar, "early power on ok\n");
++
+ 	ret = ath10k_qmi_init(ar, msa_size);
+ 	if (ret) {
+ 		ath10k_warn(ar, "failed to register wlfw qmi client: %d\n", ret);

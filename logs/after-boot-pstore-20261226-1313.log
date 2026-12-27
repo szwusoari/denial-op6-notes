@@ -1,0 +1,23 @@
+﻿=== NOW ===
+2026-12-26T13:12:12+08:00
+ 13:12:12 up 0 min,  1 user,  load average: 1.06, 0.33, 0.11
+2026-12-26 13:11:32
+         system boot  Dec 26 12:33
+=== BOOTS ===
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+ -6 5ac0ccd6cc1d46069e0724a52c8eb2cb Tue 2026-12-22 04:04:09 CST Fri 2026-12-25 22:20:30 CST
+ -5 910e256e4ffc44be8d6a30a83e28fd52 Fri 2026-12-25 22:20:31 CST Fri 2026-12-25 22:46:24 CST
+ -4 234024e6f9554e93ac8ff5a417524d0c Fri 2026-12-25 22:46:25 CST Fri 2026-12-25 23:29:21 CST
+ -3 e74b3c2fcc0f42d2ab6358184a0934df Fri 2026-12-25 23:29:22 CST Sat 2026-12-26 00:59:55 CST
+ -2 464b572373e44c0891d17cd594593964 Sat 2026-12-26 01:06:00 CST Sat 2026-12-26 12:32:13 CST
+ -1 0f5fedb489644045bad8e17ba7729abd Sat 2026-12-26 12:33:25 CST Sat 2026-12-26 12:33:26 CST
+  0 b0c1bd586b984170bd099d81cf023239 Sat 2026-12-26 12:33:28 CST Sat 2026-12-26 13:12:12 CST
+=== PSTORE ===
+total 0
+drwxr-x---  2 root root 0 Dec 26 12:33 .
+drwxr-xr-x 12 root root 0 Aug 12  1970 ..
+=== JOURNAL DIR ===
+drwxr-sr-x+ 3 root systemd-journal 4096 Dec  5 21:37 /var/log/journal
+=== FAILED ===
+running
+

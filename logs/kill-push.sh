@@ -1,0 +1,1 @@
+ps -eo pid,args | grep -E 'git push --force-with-lease|git-remote-https origin https://github.com/szwusoari/phonewave' | grep -v grep | awk '{print $1}' | xargs -r kill 2>/dev/null || true

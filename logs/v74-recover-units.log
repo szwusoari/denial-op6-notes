@@ -1,0 +1,28 @@
+﻿=== session-3 scope ===
+× session-3.scope - Session 3 of User root
+     Loaded: loaded (/run/systemd/transient/session-3.scope; transient)
+  Transient: yes
+     Active: failed (Result: resources)
+ Invocation: 344ffc60554f430abcd22997677d5421
+   Mem peak: 0B
+        CPU: 0
+
+Dec 27 13:26:29 OnePlus6 systemd[1]: session-3.scope: No PIDs left to attach to the scope's control group, refusing.
+Dec 27 13:26:29 OnePlus6 systemd[1]: session-3.scope: Failed with result 'resources'.
+Dec 27 13:26:29 OnePlus6 systemd[1]: Failed to start Session 3 of User root.
+1 1000 wusoari seat0 794  user          tty1   no -
+2 1000 wusoari -     882  manager       -      no -
+5    0 root    -     1681 user-early    ttyGS0 no -
+6    0 root    -     1707 manager-early -      no -
+=== restart zram-swap ===
+active
+NAME       ALGORITHM DISKSIZE DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd          3.7G   4K   40B   12K         [SWAP]
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       2.0Gi       5.0Gi       599Mi       1.4Gi       5.4Gi
+=== restart slot-success ===
+failed
+Slot b: not marked successful, 6 boot tries left.
+=== failed now ===
+degraded
+

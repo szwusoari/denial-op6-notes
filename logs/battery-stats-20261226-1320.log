@@ -1,0 +1,44 @@
+﻿=== battery-statsd unit ===
+# /usr/lib/systemd/system/battery-statsd.service
+[Unit]
+Description=Battery stats
+
+[Service]
+ExecStart=/usr/bin/battery-statsd
+Restart=on-failure
+RestartSec=5
+StateDirectory=battery-stats
+StateDirectoryMode=0755
+RuntimeDirectory=battery-stats
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=restart
+Nice=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+UMask=0022
+
+[Install]
+WantedBy=multi-user.target
+● battery-statsd.service - Battery stats
+     Loaded: loaded (/usr/lib/systemd/system/battery-statsd.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-26 12:33:30 CST; 39min ago
+ Invocation: 35e052092d074dd9ad0812430d20a92e
+   Main PID: 737 (battery-statsd)
+      Tasks: 1 (limit: 9045)
+     Memory: 1.8M (peak: 2.5M)
+        CPU: 150ms
+     CGroup: /system.slice/battery-statsd.service
+             └─737 /usr/bin/battery-statsd
+
+Dec 26 12:33:30 OnePlus6 systemd[1]: Started Battery stats.
+Dec 26 12:33:30 OnePlus6 battery-statsd[737]: battery-statsd: battery /sys/class/power_supply/bq27411-0, booking 7.3.10
+=== package files ===
+=== related dirs/files ===
+drwxr-xr-x 2 root root 4096 Dec  5 21:57 /var/lib/battery-stats
+=== recent battery data files ===
+

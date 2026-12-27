@@ -1,0 +1,14 @@
+﻿degraded
+UNIT                 LOAD   ACTIVE SUB    DESCRIPTION
+slot-success.service loaded failed failed Mark the Linux boot slot successful once the boot has proved itself
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
+inactive
+Slot b: marked successful.
+running
+--- failed:
+

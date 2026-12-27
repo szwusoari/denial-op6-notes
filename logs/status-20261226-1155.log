@@ -1,0 +1,82 @@
+﻿=== DMAIL STATE ===
+active
+● dmail.service - Modem service
+     Loaded: loaded (/usr/lib/systemd/system/dmail.service; enabled; preset: disabled)
+     Active: active (running) since Sat 2026-12-26 01:06:02 CST; 10h ago
+ Invocation: a2f32b392dfe48908f7ade9967d7f616
+   Main PID: 718 (dmail)
+      Tasks: 3 (limit: 9045)
+     Memory: 13.2M (peak: 17.2M)
+        CPU: 1.376s
+     CGroup: /system.slice/dmail.service
+             └─718 /usr/bin/dmail
+
+Dec 26 01:06:02 OnePlus6 systemd[1]: Started Modem service.
+Dec 26 01:06:02 OnePlus6 dmail[718]: dmail: device file /etc/dmail/device.toml
+Dec 26 01:06:02 OnePlus6 dmail[718]: dmail: NMEA: serving /run/dmail/nmea.sock
+Dec 26 01:06:02 OnePlus6 dmail[718]: dmail: on the system bus
+Dec 26 11:28:06 OnePlus6 dmail[770]: modem-setup: no modem remoteproc
+718 /usr/bin/dmail
+pgrep_rc=0
+=== MODEM-SETUP PATCH CHECK ===
+-rwxr-xr-x 1 root root 3873 Dec 23 05:48 /usr/lib/dmail/modem-setup
+15:		[[ -e $p/name && $(<"$p/name") == modem ]] && return 0
+48:	[[ -e $p/name && $(<"$p/name") == modem ]] && mss=$p
+warning: database file for 'denial-featured' does not exist (use '-Sy' to download)
+/usr/lib/dmail/modem-setup is owned by dmail 2026.12.22.r57-1
+warning: database file for 'denial-featured' does not exist (use '-Sy' to download)
+dmail 2026.12.22.r57-1
+warning: database file for 'denial-featured' does not exist (use '-Sy' to download)
+dmail: 30 total files, 0 altered files
+=== PACMAN LOG TODAY ===
+=== DROIDLOOM CONFIG ===
+total 20
+-rw-r--r-- 1 root root 8289 Dec 25 23:25 cell.json
+-rw-r--r-- 1 root root  201 Dec 25 23:25 package-state.json
+-rw-r--r-- 1 root root  126 Dec 25 23:25 runtime.env
+-rw-r--r-- 1 root root    0 Dec  6 00:30 setup.lock
+# /usr/lib/systemd/system/phonewave-droidloom.service
+[Unit]
+Description=Set Droidloom up for the phone's user
+ConditionPathExists=/usr/lib/droidloom/droidloom-package-helper
+ConditionPathExists=!/etc/droidloom/cell.json
+ConditionPathExists=/etc/systemd/system/denial.service.d/user.conf
+After=systemd-user-sessions.service
+Before=denial.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/phonewave-system/droidloom-owner
+
+[Install]
+WantedBy=multi-user.target
+# /usr/lib/systemd/system/droidloomd.service
+[Unit]
+Description=Droidloom Android cell lifecycle daemon
+After=network.target
+
+[Service]
+Type=simple
+# Started directly, SELinux would keep it in systemd's own domain.
+ExecStartPre=-/usr/bin/env /usr/lib/droidloom/droidloom-package-helper before-start
+ExecStart=/usr/bin/droidloomd
+TimeoutStopSec=20s
+KillMode=mixed
+# A kernel OOM kill of one Android process is Android's to handle. The default
+# (stop) would tear down the whole cell and every Droidloom window with it.
+OOMPolicy=continue
+# The cell's cgroup root is the group droidloomd runs in, and Android's netd
+# attaches its BPF programs there. Hosts that put their own programs on the
+# unit's group (IP accounting, NixOS's default) make those attaches fail, so
+# droidloomd runs in an empty subgroup of its own. Only the controllers the
+# cell already had are delegated.
+Delegate=memory pids
+DelegateSubgroup=supervisor
+Restart=on-failure
+RestartSec=1s
+RuntimeDirectory=droidloom
+=== SERVICES FAILED USER ===
+inactive
+  phonewave-droidloom.service               loaded    inactive dead Set Droidloom up for the phone's user
+=== PERSISTED CUSTOM ===
+

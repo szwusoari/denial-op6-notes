@@ -1,0 +1,91 @@
+﻿=== BOOT -1 line count / tail ===
+888
+2026-12-26T12:33:25+08:00 OnePlus6 systemd[1]: Started Journal Service.
+2026-12-26T12:33:25+08:00 OnePlus6 systemd-modules-load[517]: Module 'i2c_dev' is built in
+2026-12-26T12:33:25+08:00 OnePlus6 systemd-modules-load[517]: Inserted module 'veth'
+2026-12-26T12:33:25+08:00 OnePlus6 systemd-modules-load[517]: Inserted module 'zram'
+2026-12-26T12:33:25+08:00 OnePlus6 systemd-modules-load[517]: Inserted module 'nf_tables'
+2026-12-26T12:33:25+08:00 OnePlus6 systemd[1]: Mounted FUSE Control File System.
+2026-12-26T12:33:25+08:00 OnePlus6 systemd-modules-load[517]: Inserted module 'nxp_nci_i2c'
+2026-12-26T12:33:25+08:00 OnePlus6 systemd[1]: Starting User Database Manager...
+2026-12-26T12:33:25+08:00 OnePlus6 systemd[1]: Finished Load Kernel Modules.
+2026-12-26T12:33:25+08:00 OnePlus6 systemd[1]: Starting Apply Kernel Variables...
+2026-12-26T12:33:25+08:00 OnePlus6 systemd[1]: Finished Apply Kernel Variables.
+2026-12-26T12:33:25+08:00 OnePlus6 systemd[1]: Started User Database Manager.
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: Adding 3854096k swap on /dev/zram0.  Priority:100 extents:1 across:3854096k SSDsc
+2026-12-26T12:33:25+08:00 OnePlus6 zram-swap[523]: zram swap on /dev/zram0: 3763 MiB, 50% of memory.
+2026-12-26T12:33:25+08:00 OnePlus6 systemd[1]: Finished Compressed swap in RAM (zram).
+2026-12-26T12:33:25+08:00 OnePlus6 systemd[1]: Reached target Swaps.
+2026-12-26T12:33:25+08:00 OnePlus6 systemd[1]: Finished Create Static Device Nodes in /dev gracefully.
+2026-12-26T12:33:25+08:00 OnePlus6 systemd[1]: Finished Coldplug All udev Devices.
+2026-12-26T12:33:26+08:00 OnePlus6 kernel: EXT4-fs (sda17): re-mounted 610107d7-1e3b-420c-a699-20d98f4a45de.
+2026-12-26T12:33:26+08:00 OnePlus6 systemd[1]: Finished Remount Root and Kernel File Systems.
+2026-12-26T12:33:26+08:00 OnePlus6 systemd[1]: Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+2026-12-26T12:33:26+08:00 OnePlus6 systemd[1]: Starting Flush Journal to Persistent Storage...
+2026-12-26T12:33:26+08:00 OnePlus6 systemd[1]: Starting Load/Save OS Random Seed...
+2026-12-26T12:33:26+08:00 OnePlus6 systemd[1]: Create System Users skipped, no trigger condition checks were met.
+2026-12-26T12:33:26+08:00 OnePlus6 systemd-journald[516]: Time spent on flushing to /var/log/journal/52224a8180bf4931b75a4d69bff24bec is 35.091ms for 887 entries.
+=== BOOT -1 errors/keywords ===
+Dec 26 12:33:25 OnePlus6 kernel: ramoops: uncorrectable error in header
+Dec 26 12:33:25 OnePlus6 kernel: ramoops: uncorrectable error in header
+Dec 26 12:33:25 OnePlus6 kernel: ramoops: uncorrectable error in header
+Dec 26 12:33:25 OnePlus6 kernel: ramoops: uncorrectable error in header
+Dec 26 12:33:25 OnePlus6 kernel: ramoops: uncorrectable error in header
+Dec 26 12:33:25 OnePlus6 kernel: ramoops: uncorrectable error in header
+Dec 26 12:33:25 OnePlus6 kernel: printk: legacy console [ramoops-1] enabled
+Dec 26 12:33:25 OnePlus6 kernel: pstore: Registered ramoops as persistent store backend
+Dec 26 12:33:25 OnePlus6 kernel: ramoops: using 0x400000@0xac300000, ecc: 16
+Dec 26 12:33:25 OnePlus6 kernel: watchdog: NMI not fully supported
+Dec 26 12:33:25 OnePlus6 kernel: watchdog: Hard watchdog permanently disabled
+Dec 26 12:33:25 OnePlus6 kernel: faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+Dec 26 12:33:25 OnePlus6 kernel: cfg80211: failed to load regulatory.db
+Dec 26 12:33:25 OnePlus6 unknown: [init] cmdline: rdinit=/init console=tty0 panic=0 clk_ignore_unused pd_ignore_unused
+Dec 26 12:33:25 OnePlus6 unknown: [init] slimbus ngd modprobe: ok
+Dec 26 12:33:25 OnePlus6 unknown: [init] audio modprobe sdm845: ok
+Dec 26 12:33:25 OnePlus6 unknown: [init] audio insmod soundwire-bus: failed
+Dec 26 12:33:25 OnePlus6 unknown: [init] audio insmod snd-soc-rl6231: failed
+Dec 26 12:33:25 OnePlus6 unknown: [init] audio insmod snd-soc-rt5663: failed
+Dec 26 12:33:25 OnePlus6 unknown: [init] audio insmod snd-soc-qcom-common: failed
+Dec 26 12:33:25 OnePlus6 unknown: [init] audio insmod snd-soc-qcom-sdw: failed
+Dec 26 12:33:25 OnePlus6 unknown: [init] audio insmod snd-soc-sdm845: failed
+Dec 26 12:33:25 OnePlus6 systemd[1]: Using hardware watchdog /dev/watchdog0: 'qcom_wdt', version 0.
+Dec 26 12:33:25 OnePlus6 systemd[1]: Watchdog running with a hardware timeout of 30s.
+Dec 26 12:33:25 OnePlus6 systemd[1]: Watchdog: reading from /sys/dev/char/241:0/pretimeout_governor
+Dec 26 12:33:25 OnePlus6 systemd[1]: Watchdog running with a pretimeout of 10s with governor 'panic'.
+Dec 26 12:33:25 OnePlus6 systemd[1]: Created slice Slice /system/modprobe.
+Dec 26 12:33:25 OnePlus6 systemd[1]: Mounting Kernel Debug File System...
+Dec 26 12:33:25 OnePlus6 systemd[1]: Mounted Kernel Debug File System.
+Dec 26 12:33:25 OnePlus6 systemd[1]: modprobe@fuse.service: Deactivated successfully.
+=== BOOT -2 last kernel lines ===
+2026-12-26T01:06:09+08:00 OnePlus6 kernel: ath: EEPROM indicates default country code should be used
+2026-12-26T01:06:09+08:00 OnePlus6 kernel: ath: doing EEPROM country->regdmn map search
+2026-12-26T01:06:09+08:00 OnePlus6 kernel: ath: country maps to regdmn code: 0x3a
+2026-12-26T01:06:09+08:00 OnePlus6 kernel: ath: Country alpha2 being used: US
+2026-12-26T01:06:09+08:00 OnePlus6 kernel: ath: Regpair used: 0x3a
+2026-12-26T01:06:12+08:00 OnePlus6 kernel: gcc-sdm845 100000.clock-controller: sync_state() pending due to 1dfa000.crypto
+2026-12-26T01:06:13+08:00 OnePlus6 kernel: wlan0: regulatory prevented using AP config, downgraded
+2026-12-26T01:06:13+08:00 OnePlus6 kernel: wlan0: authenticate with <mac> (local address=<mac>)
+2026-12-26T01:06:13+08:00 OnePlus6 kernel: wlan0: send auth to <mac> (try 1/3)
+2026-12-26T01:06:13+08:00 OnePlus6 kernel: wlan0: authenticated
+2026-12-26T01:06:13+08:00 OnePlus6 kernel: wlan0: associate with <mac> (try 1/3)
+2026-12-26T01:06:13+08:00 OnePlus6 kernel: wlan0: RX AssocResp from <mac> (capab=0x1511 status=0 aid=5)
+2026-12-26T01:06:13+08:00 OnePlus6 kernel: wlan0: associated
+2026-12-26T01:06:13+08:00 OnePlus6 kernel: wlan0: Limiting TX power to 27 (30 - 3) dBm as advertised by <mac>
+2026-12-26T11:59:11+08:00 OnePlus6 kernel: dwc3 a600000.usb: request 0000000021b79b43 was not queued to ep1in
+=== BOOT -2 errors in last 10min before crash ===
+-- No entries --
+=== current pstore/ramoops ===
+[    0.000000] OF: reserved mem: 0x00000000ac300000..0x00000000ac6fffff (4096 KiB) map non-reusable ramoops@ac300000
+[    0.143421] ramoops: uncorrectable error in header
+[    0.143519] ramoops: uncorrectable error in header
+[    0.143623] ramoops: uncorrectable error in header
+[    0.143725] ramoops: uncorrectable error in header
+[    0.143828] ramoops: uncorrectable error in header
+[    0.143924] ramoops: uncorrectable error in header
+[    0.144028] ramoops: uncorrectable error in header
+[    0.144155] ramoops: uncorrectable error in header
+[    0.144257] ramoops: uncorrectable error in header
+drwxr-x--- 2 root root 0 Dec 26 12:33 /sys/fs/pstore
+drwxr-xr-x 4 root root 0 Dec 26 12:33 /sys/module/ramoops
+=== pacman tail ===
+

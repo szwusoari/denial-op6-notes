@@ -1,0 +1,31 @@
+﻿=== kernel subsystem/error keywords boot -2 ===
+Dec 26 01:06:00 OnePlus6 kernel: qcom,fastrpc remoteproc-cdsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: no reserved DMA memory for FASTRPC
+Dec 26 01:06:00 OnePlus6 kernel: platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@1: Adding to iommu group 13
+Dec 26 01:06:00 OnePlus6 kernel: platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@2: Adding to iommu group 14
+Dec 26 01:06:00 OnePlus6 kernel: platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 15
+Dec 26 01:06:00 OnePlus6 kernel: platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 16
+Dec 26 01:06:00 OnePlus6 kernel: platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 17
+Dec 26 01:06:00 OnePlus6 kernel: platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@6: Adding to iommu group 18
+Dec 26 01:06:00 OnePlus6 kernel: platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@7: Adding to iommu group 19
+Dec 26 01:06:00 OnePlus6 kernel: platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@8: Adding to iommu group 20
+Dec 26 01:06:00 OnePlus6 kernel: qcom,fastrpc 5c00000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node fastrpc
+Dec 26 01:06:00 OnePlus6 kernel: remoteproc remoteproc2: remote processor slpi is now up
+Dec 26 01:06:00 OnePlus6 kernel: qcom,fastrpc remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: no reserved DMA memory for FASTRPC
+Dec 26 01:06:00 OnePlus6 kernel: remoteproc remoteproc0: remote processor adsp is now up
+Dec 26 01:06:00 OnePlus6 kernel: platform remoteproc-adsp:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 21
+Dec 26 01:06:00 OnePlus6 kernel: platform remoteproc-adsp:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 22
+Dec 26 01:06:00 OnePlus6 kernel: PDR: Indication received from msm/adsp/audio_pd, state: 0x1fffffff, trans-id: 1
+Dec 26 01:06:00 OnePlus6 kernel: qcom,apr remoteproc-adsp:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:3
+Dec 26 01:06:00 OnePlus6 kernel: qcom,apr remoteproc-adsp:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:4
+Dec 26 01:06:00 OnePlus6 kernel: qcom,apr remoteproc-adsp:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:7
+Dec 26 01:06:00 OnePlus6 kernel: platform remoteproc-adsp:glink-edge:apr:service@7:dais: Adding to iommu group 23
+Dec 26 01:06:00 OnePlus6 kernel: qcom,apr remoteproc-adsp:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:8
+Dec 26 01:06:02 OnePlus6 kernel: remoteproc remoteproc3: powering up 4080000.remoteproc
+Dec 26 01:06:02 OnePlus6 kernel: remoteproc remoteproc3: Booting fw image qcom/sdm845/OnePlus/enchilada/mba.mbn, size 242400
+Dec 26 01:06:03 OnePlus6 kernel: qcom-q6v5-mss 4080000.remoteproc: MBA booted without debug policy, loading mpss
+Dec 26 01:06:04 OnePlus6 kernel: remoteproc remoteproc3: remote processor 4080000.remoteproc is now up
+=== kernel log count by hour of boot -2 ===
+   1070 2026-12-26T01
+      1 2026-12-26T11
+=== last 5 kernel lines w/ ISO ===
+

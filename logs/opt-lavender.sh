@@ -1,0 +1,1 @@
+grep -rn 'lavender-trace' /opt/linux-perpetua-740 --include='*.c' --include='*.h' 2>/dev/null | head -5 | cut -c1-200

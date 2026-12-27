@@ -1,0 +1,48 @@
+﻿
+[?2004l
+]3008;end=61c9559c-ef86-40e5-9503-cf46d47eef8e;exit=success\]3008;start=ab4fad70-eaa4-472c-9d5e-0d373fd6943a;type=shell;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=a858118a-cac9-4b04-8fa1-f75fbf935dd1;pid=1721;cwd=/root\[?2004h[root@OnePlus6 ~]# echo SERIAL_BEGIN
+[?2004l
+]3008;start=402598eb-608f-401f-8c05-db44d3fbaac0;type=command;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=a858118a-cac9-4b04-8fa1-f75fbf935dd1;pid=1721;cwd=/root\SERIAL_BEGIN
+]3008;end=402598eb-608f-401f-8c05-db44d3fbaac0;exit=success\]3008;start=ab4fad70-eaa4-472c-9d5e-0d373fd6943a;type=shell;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=a858118a-cac9-4b04-8fa1-f75fbf935dd1;pid=1721;cwd=/root\[?2004h[root@OnePlus6 ~]# uname -r; uptime
+[?2004l
+]3008;start=6b7d116d-4187-4331-801d-09938de55b26;type=command;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=a858118a-cac9-4b04-8fa1-f75fbf935dd1;pid=1721;cwd=/root\7.4.0+
+ 13:27:47 up 5 min,  2 users,  load average: 0.43, 0.30, 0.13
+]3008;end=6b7d116d-4187-4331-801d-09938de55b26;exit=success\]3008;start=ab4fad70-eaa4-472c-9d5e-0d373fd6943a;type=shell;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=a858118a-cac9-4b04-8fa1-f75fbf935dd1;pid=1721;cwd=/root\[?2004h[root@OnePlus6 ~]# systemctl is-system-running; systemctl --failed --no-legend --plain | head -20
+[?2004l
+]3008;start=e53689a6-e726-42e6-b2a4-650ac4533883;type=command;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=a858118a-cac9-4b04-8fa1-f75fbf935dd1;pid=1721;cwd=/root\degraded
+session-3.scope      loaded failed failed Session 3 of User root
+slot-success.service loaded failed failed Mark the Linux boot slot successful once the boot has proved itself
+zram-swap.service    loaded failed failed Compressed swap in RAM (zram)
+]3008;end=e53689a6-e726-42e6-b2a4-650ac4533883;exit=success\]3008;start=ab4fad70-eaa4-472c-9d5e-0d373fd6943a;type=shell;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=a858118a-cac9-4b04-8fa1-f75fbf935dd1;pid=1721;cwd=/root\[?2004h[root@OnePlus6 ~]# systemctl is-active sshd; systemctl status sshd --no-pager -n 8 2>&1 | tail -12
+[?2004l
+]3008;start=011ccc4d-d4c6-4d55-9c93-071ac3f2c972;type=command;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=a858118a-cac9-4b04-8fa1-f75fbf935dd1;pid=1721;cwd=/root\active
+        CPU: 58ms
+     CGroup: /system.slice/sshd.service
+             ??????785 "sshd: /usr/bin/sshd -D [listener] 0 of 10-100 startups"
+
+12??? 27 13:04:22 OnePlus6 sshd[785]: Server listening on <private-ip> port 22.
+12??? 27 13:04:22 OnePlus6 sshd[785]: Server listening on <private-ip> port 22.
+12??? 27 13:04:22 OnePlus6 systemd[1]: Reloaded OpenSSH Daemon.
+12??? 27 13:04:22 OnePlus6 sshd[785]: Received SIGHUP; restarting.
+12??? 27 13:04:22 OnePlus6 systemd[1]: Reloading OpenSSH Daemon...
+12??? 27 13:04:22 OnePlus6 sshd[785]: Server listening on <private-ip> port 22.
+12??? 27 13:04:22 OnePlus6 sshd[785]: Server listening on <private-ip> port 22.
+12??? 27 13:04:22 OnePlus6 systemd[1]: Reloaded OpenSSH Daemon.
+]3008;end=011ccc4d-d4c6-4d55-9c93-071ac3f2c972;exit=success\]3008;start=ab4fad70-eaa4-472c-9d5e-0d373fd6943a;type=shell;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=a858118a-cac9-4b04-8fa1-f75fbf935dd1;pid=1721;cwd=/root\[?2004h[root@OnePlus6 ~]# ip -br a | head -10
+[?2004l
+]3008;start=e9c31f34-abc8-41b7-a66c-aa328fae0d14;type=command;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=a858118a-cac9-4b04-8fa1-f75fbf935dd1;pid=1721;cwd=/root\lo               UNKNOWN        127.0.0.1/8 ::1/128 
+wlan0            UP             <private-ip>/24 <link-local-v6>/64 
+]3008;end=e9c31f34-abc8-41b7-a66c-aa328fae0d14;exit=success\]3008;start=ab4fad70-eaa4-472c-9d5e-0d373fd6943a;type=shell;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=a858118a-cac9-4b04-8fa1-f75fbf935dd1;pid=1721;cwd=/root\[?2004h[root@OnePlus6 ~]# ls /lib/modules
+[?2004l
+]3008;start=56960b90-c0f6-4fd6-ad0c-c8899580fc3c;type=command;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=a858118a-cac9-4b04-8fa1-f75fbf935dd1;pid=1721;cwd=/root\7.3.10	7.3.7  7.3.7+  7.4.0+
+]3008;end=56960b90-c0f6-4fd6-ad0c-c8899580fc3c;exit=success\]3008;start=ab4fad70-eaa4-472c-9d5e-0d373fd6943a;type=shell;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=a858118a-cac9-4b04-8fa1-f75fbf935dd1;pid=1721;cwd=/root\[?2004h[root@OnePlus6 ~]# journalctl -b --no-pager -p err | tail -8
+[?2004l
+]3008;start=6fa46677-e754-4ea1-9530-8cbc65312deb;type=command;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=a858118a-cac9-4b04-8fa1-f75fbf935dd1;pid=1721;cwd=/root\12??? 27 13:04:09 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: SLIM_TX6 PORT is busy
+12??? 27 13:04:09 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: SLIM_TX6 PORT is busy
+12??? 27 13:04:12 OnePlus6 kernel:  MultiMedia1: ASoC: no backend DAIs enabled for MultiMedia1, possibly missing ALSA mixer-based routing or UCM profile
+12??? 27 13:26:10 OnePlus6 kernel: dwc3 a600000.usb: remote wakeup not configured
+12??? 27 13:26:11 OnePlus6 kernel: dwc3 a600000.usb: request 000000002b578f04 was not queued to ep1in
+12??? 27 13:26:27 OnePlus6 kernel: dwc3 a600000.usb: remote wakeup not configured
+12??? 27 13:26:29 OnePlus6 kernel: dwc3 a600000.usb: request 000000002b578f04 was not queued to ep1in
+12??? 27 13:26:29 OnePlus6 systemd[1]: Failed to start Session 3 of User root.
+]3008;end=6fa46677-e754-4ea1-9530-8cbc65312deb;exit=success\]3008;start=ab4fad70-eaa4-472c-9d5e-0d373fd6943a;type=shell;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=a858118a-cac9-4b04-8fa1-f75fbf935dd1;pid=1721;cwd=/root\[?2004h[root@OnePlus6 ~]# 

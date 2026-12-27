@@ -1,0 +1,48 @@
+﻿
+
+[root@OnPlus6 ~]# cho SRIAL_BGIN
+
+SRIAL_BGIN
+[root@OnPlus6 ~]# unam -r; uptim
+
+7.4.0+
+ 13:27:47 up 5 min,  2 usrs,  load avrag: 0.43, 0.30, 0.13
+[root@OnPlus6 ~]# systmctl is-systm-running; systmctl --faild --no-lgnd --plain | had -20
+
+dgradd
+sssion-3.scop      loadd faild faild Sssion 3 of Usr root
+slot-succss.srvic loadd faild faild Mark th Linux boot slot succssful onc th boot has provd itslf
+zram-swap.srvic    loadd faild faild Comprssd swap in RAM (zram)
+[root@OnPlus6 ~]# systmctl is-activ sshd; systmctl status sshd --no-pagr -n 8 2>&1 | tail -12
+
+activ
+        CPU: 58ms
+     CGroup: /systm.slic/sshd.srvic
+             ??????785 "sshd: /usr/bin/sshd -D [listnr] 0 of 10-100 startups"
+
+12??? 27 13:04:22 OnPlus6 sshd[785]: Srvr listning on <private-ip> port 22.
+12??? 27 13:04:22 OnPlus6 sshd[785]: Srvr listning on <private-ip> port 22.
+12??? 27 13:04:22 OnPlus6 systmd[1]: Rloadd OpnSSH Damon.
+12??? 27 13:04:22 OnPlus6 sshd[785]: Rcivd SIGHUP; rstarting.
+12??? 27 13:04:22 OnPlus6 systmd[1]: Rloading OpnSSH Damon...
+12??? 27 13:04:22 OnPlus6 sshd[785]: Srvr listning on <private-ip> port 22.
+12??? 27 13:04:22 OnPlus6 sshd[785]: Srvr listning on <private-ip> port 22.
+12??? 27 13:04:22 OnPlus6 systmd[1]: Rloadd OpnSSH Damon.
+[root@OnPlus6 ~]# ip -br a | had -10
+
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+wlan0            UP             <private-ip>/24 f80::3fc8:d110:4b:7c/64 
+[root@OnPlus6 ~]# ls /lib/moduls
+
+7.3.10	7.3.7  7.3.7+  7.4.0+
+[root@OnPlus6 ~]# journalctl -b --no-pagr -p rr | tail -8
+
+12??? 27 13:04:09 OnPlus6 krnl: wcd934x-codc wcd934x-codc.1.auto: SLIM_TX6 PORT is busy
+12??? 27 13:04:09 OnPlus6 krnl: wcd934x-codc wcd934x-codc.1.auto: SLIM_TX6 PORT is busy
+12??? 27 13:04:12 OnPlus6 krnl:  MultiMdia1: ASoC: no backnd DAIs nabld for MultiMdia1, possibly missing ALSA mixr-basd routing or UCM profil
+12??? 27 13:26:10 OnPlus6 krnl: dwc3 a600000.usb: rmot wakup not configurd
+12??? 27 13:26:11 OnPlus6 krnl: dwc3 a600000.usb: rqust 000000002b578f04 was not quud to p1in
+12??? 27 13:26:27 OnPlus6 krnl: dwc3 a600000.usb: rmot wakup not configurd
+12??? 27 13:26:29 OnPlus6 krnl: dwc3 a600000.usb: rqust 000000002b578f04 was not quud to p1in
+12??? 27 13:26:29 OnPlus6 systmd[1]: Faild to start Sssion 3 of Usr root.
+[root@OnPlus6 ~]# 

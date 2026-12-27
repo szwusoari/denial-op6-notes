@@ -1,0 +1,52 @@
+--- /opt/linux-perpetua-740/drivers/net/wireless/ath/ath10k/snoc.c	2026-12-27 13:07:16.937657277 +0800
++++ /opt/linux-perpetua-7310/drivers/net/wireless/ath/ath10k/snoc.c	2026-12-25 22:12:02.019827083 +0800
+@@ -1532,8 +1532,10 @@
+ 	case QCOM_SSR_BEFORE_SHUTDOWN:
+ 		ath10k_dbg(ar, ATH10K_DBG_SNOC, "received modem %s event\n",
+ 			   notify_data->crashed ? "crashed" : "stopping");
+-		assign_bit(ATH10K_SNOC_FLAG_MODEM_STOPPED, &ar_snoc->flags,
+-			   !notify_data->crashed);
++		if (!notify_data->crashed)
++			set_bit(ATH10K_SNOC_FLAG_MODEM_STOPPED, &ar_snoc->flags);
++		else
++			clear_bit(ATH10K_SNOC_FLAG_MODEM_STOPPED, &ar_snoc->flags);
+ 		break;
+ 
+ 	case QCOM_SSR_AFTER_SHUTDOWN:
+@@ -1823,8 +1825,8 @@
+ 		ar_snoc->num_vregs = 1;
+ 	}
+ 
+-	ar_snoc->vregs = devm_kzalloc_objs(&pdev->dev, *ar_snoc->vregs,
+-					   ar_snoc->num_vregs);
++	ar_snoc->vregs = devm_kcalloc(&pdev->dev, ar_snoc->num_vregs,
++				      sizeof(*ar_snoc->vregs), GFP_KERNEL);
+ 	if (!ar_snoc->vregs) {
+ 		ret = -ENOMEM;
+ 		goto err_free_irq;
+@@ -1838,8 +1840,8 @@
+ 		goto err_free_irq;
+ 
+ 	ar_snoc->num_clks = ARRAY_SIZE(ath10k_clocks);
+-	ar_snoc->clks = devm_kzalloc_objs(&pdev->dev, *ar_snoc->clks,
+-					  ar_snoc->num_clks);
++	ar_snoc->clks = devm_kcalloc(&pdev->dev, ar_snoc->num_clks,
++				     sizeof(*ar_snoc->clks), GFP_KERNEL);
+ 	if (!ar_snoc->clks) {
+ 		ret = -ENOMEM;
+ 		goto err_free_irq;
+@@ -1865,6 +1867,14 @@
+ 		goto err_free_irq;
+ 	}
+ 
++	/* WCN3990 must be powered before WLFW can answer; the in-tree path
++	 * only powers it after the ROM reported FW_READY. */
++	ret = ath10k_hw_power_on(ar);
++	if (ret)
++		ath10k_warn(ar, "early power on failed: %d\n", ret);
++	else
++		ath10k_info(ar, "early power on ok\n");
++
+ 	ret = ath10k_qmi_init(ar, msa_size);
+ 	if (ret) {
+ 		ath10k_warn(ar, "failed to register wlfw qmi client: %d\n", ret);

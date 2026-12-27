@@ -1,0 +1,26 @@
+﻿PipeWire 1.6.12 pulse-server: linear (instead of cubic) PA volume mapping
+File: src/modules/module-protocol-pulse/message.c
+Rationale: PulseAudio cubic mapping made Denial's 50% slider = -18 dB (near silent);
+linear gives 100%=0dB, 50%=-6dB, 25%=-12dB, 10%=-20dB, 1%=-40dB.
+
+--- a/src/modules/module-protocol-pulse/message.c
++++ b/src/modules/module-protocol-pulse/message.c
+@@ -37,7 +37,7 @@
+ 	if (vol <= 0.0f)
+ 		v = VOLUME_MUTED;
+ 	else
+-		v = SPA_CLAMP((uint64_t) lround(cbrt(vol) * VOLUME_NORM),
++		v = SPA_CLAMP((uint64_t) lround(vol * VOLUME_NORM),
+ 				VOLUME_MUTED, VOLUME_MAX);
+ 	return v;
+ }
+@@ -45,9 +45,7 @@
+ 
+ static inline float volume_to_linear(uint32_t vol)
+ {
+-	float v = ((float)vol) / VOLUME_NORM;
+-	return v * v * v;
++	return ((float)vol) / VOLUME_NORM;
+ }
+ 
+ static int read_u8(struct message *m, uint8_t *val)

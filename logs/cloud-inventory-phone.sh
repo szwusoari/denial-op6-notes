@@ -1,0 +1,2 @@
+echo '=== phone backups ==='; ls -ld /root/backup* 2>/dev/null | awk '{print $5,$6,$7,$8,$9}'; du -sh /root/backup* 2>/dev/null | sort -h | tail -12
+echo '=== state ==='; date -Is; uptime; uname -r; systemctl is-system-running; echo -n 'dpu='; journalctl -b -k --no-pager | grep -c 'dpu error'

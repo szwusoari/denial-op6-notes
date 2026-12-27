@@ -1,0 +1,9 @@
+﻿wsl.exe : wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
+所在位置 行:9 字符: 17
++ ... $out = $s | wsl.exe -d DSH -- ssh -o BatchMode=yes -o ConnectTimeout= ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (wsl: 检测到 localh...持 localhost 代理。:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+bash: line 8: syntax error: unexpected end of file from `for' command on line 1
+

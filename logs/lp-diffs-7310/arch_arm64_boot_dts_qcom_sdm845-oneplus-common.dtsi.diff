@@ -1,0 +1,118 @@
+--- /opt/pristine-7310/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi	2026-12-25 07:02:31.000000000 +0800
++++ /opt/linux-perpetua-7310/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi	2026-12-25 22:12:02.030149289 +0800
+@@ -9,6 +9,7 @@
+ 
+ #include <dt-bindings/arm/qcom,ids.h>
+ #include <dt-bindings/input/linux-event-codes.h>
++#include <dt-bindings/input/qcom,haptics.h>
+ #include <dt-bindings/leds/common.h>
+ #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+ #include <dt-bindings/sound/qcom,q6afe.h>
+@@ -72,6 +73,19 @@
+ 
+ 		stdout-path = "serial0:115200n8";
+ 
++		/* The first boot has no USB or serial: messages go to the screen. */
++		bootargs = "rdinit=/init console=tty0 panic=0 clk_ignore_unused pd_ignore_unused";
++
++		fdt-handoff {
++			/*
++			 * The board tree the bootloader passes, captured from the
++			 * running device. Its root is the SoC's MTP tree whatever
++			 * the board, which the board-id names.
++			 */
++			stock-compatible = "qcom,sdm845-mtp", "qcom,sdm845";
++			keep-initrd;
++		};
++
+ 		framebuffer: framebuffer {
+ 			compatible = "simple-framebuffer";
+ 			memory-region = <&cont_splash_mem>;
+@@ -234,9 +248,6 @@
+ 	wcn3990-pmu {
+ 		compatible = "qcom,wcn3990-pmu";
+ 
+-		pinctrl-0 = <&sw_ctrl_default>;
+-		pinctrl-names = "default";
+-
+ 		vddio-supply = <&vreg_s4a_1p8>;
+ 		vddxo-supply = <&vreg_l7a_1p8>;
+ 		vddrf-supply = <&vreg_l17a_1p3>;
+@@ -248,22 +259,27 @@
+ 		regulators {
+ 			vreg_pmu_io: ldo0 {
+ 				regulator-name = "vreg_pmu_io";
++			regulator-always-on;
+ 			};
+ 
+ 			vreg_pmu_xo: ldo1 {
+ 				regulator-name = "vreg_pmu_xo";
++			regulator-always-on;
+ 			};
+ 
+ 			vreg_pmu_rf: ldo2 {
+ 				regulator-name = "vreg_pmu_rf";
++			regulator-always-on;
+ 			};
+ 
+ 			vreg_pmu_ch0: ldo3 {
+ 				regulator-name = "vreg_pmu_ch0";
++			regulator-always-on;
+ 			};
+ 
+ 			vreg_pmu_ch1: ldo4 {
+ 				regulator-name = "vreg_pmu_ch1";
++			regulator-always-on;
+ 			};
+ 		};
+ 	};
+@@ -410,6 +426,11 @@
+ 			regulator-max-microvolt = <3008000>;
+ 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+ 		};
++
++		vreg_lvs1_1p8: lvs1 {
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++		};
+ 	};
+ 
+ 	regulators-1 {
+@@ -666,6 +687,20 @@
+ 	};
+ };
+ 
++&pmi8998_haptics {
++	qcom,lra-period-us = <4255>;
++	qcom,vmax-microvolt = <2088000>;
++	qcom,lra-auto-res-mode = <QCOM_LRA_AUTO_RES_MODE_ZXD_EOP>;
++	qcom,lra-res-cal-period = <32>;
++	qcom,wave-shape = <QCOM_HAPTICS_WAVE_SHAPE_SINE>;
++	qcom,lra-high-z = <QCOM_HAPTICS_LRA_HIGH_Z_OPT1>;
++	qcom,brake-pattern = <0x3 0x3 0x3 0x3>;
++	qcom,drive-period-min-variation-percent = <5>;
++	qcom,drive-period-max-variation-percent = <5>;
++
++	status = "okay";
++};
++
+ &q6afedai {
+ 	dai@22 {
+ 		reg = <QUATERNARY_MI2S_RX>;
+@@ -749,6 +784,16 @@
+ 	pinctrl-names = "default";
+ 	status = "okay";
+ 
++	model = "OnePlus 6";
++	audio-routing =
++		"RX_BIAS", "MCLK",
++		"AMIC1", "MIC BIAS1",
++		"AMIC2", "MIC BIAS2",
++		"DMIC0 Pin", "MIC BIAS1",
++		"DMIC1 Pin", "MIC BIAS1",
++		"DMIC2 Pin", "MIC BIAS3",
++		"DMIC3 Pin", "MIC BIAS3";
++
+ 	mm1-dai-link {
+ 		link-name = "MultiMedia1";
+ 		cpu {

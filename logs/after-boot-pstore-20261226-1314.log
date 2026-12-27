@@ -1,0 +1,104 @@
+﻿=== BOOT -1 (1s) ===
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: Booting Linux on physical CPU 0x0000000000 [0x517f803c]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: Linux version 7.3.10 (root@<host>) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT Fri Dec 25 22:17:24 CST 2026
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: KASLR enabled
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: Machine model: OnePlus 6
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: efi: UEFI not found.
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x00000000bfffc000..0x00000000bfffffff (16 KiB) nomap non-reusable mpss-metadata
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: Reserved memory: created CMA memory pool at 0x00000000fec00000, size 16 MiB
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: initialized node fastrpc, compatible id shared-dma-pool
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x00000000fec00000..0x00000000ffbfffff (16384 KiB) map reusable fastrpc
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x0000000085700000..0x0000000085cfffff (6144 KiB) nomap non-reusable hyp-mem@85700000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x0000000085e00000..0x0000000085efffff (1024 KiB) nomap non-reusable xbl-mem@85e00000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x0000000085fc0000..0x0000000085fdffff (128 KiB) nomap non-reusable aop-mem@85fc0000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x0000000085fe0000..0x0000000085ffffff (128 KiB) nomap non-reusable aop-cmd-db-mem@85fe0000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x0000000086000000..0x00000000861fffff (2048 KiB) nomap non-reusable smem@86000000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x0000000086200000..0x0000000088efffff (46080 KiB) nomap non-reusable tz@86200000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x000000008ab00000..0x000000008befffff (20480 KiB) nomap non-reusable qseecom@8ab00000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x000000008bf00000..0x000000008c3fffff (5120 KiB) nomap non-reusable camera-mem@8bf00000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x000000008c400000..0x000000008c40ffff (64 KiB) nomap non-reusable ipa-fw@8c400000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x000000008c410000..0x000000008c414fff (20 KiB) nomap non-reusable ipa-gsi@8c410000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x000000008c415000..0x000000008c416fff (8 KiB) nomap non-reusable gpu@8c415000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x000000008c500000..0x000000008defffff (26624 KiB) nomap non-reusable adsp@8c500000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x000000008df00000..0x000000008dffffff (1024 KiB) nomap non-reusable wlan-msa@8df00000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x000000008e000000..0x00000000957fffff (122880 KiB) nomap non-reusable mpss@8e000000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x0000000095800000..0x0000000095cfffff (5120 KiB) nomap non-reusable venus@95800000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x0000000095d00000..0x00000000964fffff (8192 KiB) nomap non-reusable cdsp@95d00000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x0000000096500000..0x00000000966fffff (2048 KiB) nomap non-reusable mba@96500000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x0000000096700000..0x0000000097afffff (20480 KiB) nomap non-reusable slpi@96700000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x0000000097b00000..0x0000000097bfffff (1024 KiB) nomap non-reusable spss@97b00000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x000000009d400000..0x000000009f7fffff (36864 KiB) nomap non-reusable splash@9d400000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x00000000f5b00000..0x00000000f5d01fff (2056 KiB) nomap non-reusable rmtfs-region@f5b00000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x0000000088f00000..0x000000008aafffff (28672 KiB) nomap non-reusable removed-region@88f00000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: OF: reserved mem: 0x00000000ac300000..0x00000000ac6fffff (4096 KiB) map non-reusable ramoops@ac300000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: NUMA: Faking a node at [mem 0x0000000080000000-0x000000027c89ffff]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: NODE_DATA(0) allocated [mem 0x27b88dc40-0x27b890abf]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: cma: Reserved 32 MiB at 0x00000000fcc00000
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: psci: probing for conduit method from DT.
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: psci: PSCIv1.1 detected in firmware.
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: psci: Using standard PSCI v0.2 function IDs
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: psci: MIGRATE_INFO_TYPE not supported.
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: psci: SMC Calling Convention v1.2
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: psci: OSI mode supported.
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: psci: [Firmware Bug]: failed to set PC mode: -3
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: Zone ranges:
+2026-12-26T12:33:25+08:00 OnePlus6 kernel:   DMA      [mem 0x0000000080000000-0x00000000ffffffff]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel:   DMA32    empty
+2026-12-26T12:33:25+08:00 OnePlus6 kernel:   Normal   [mem 0x0000000100000000-0x000000027c89ffff]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: Movable zone start for each node
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: Early memory node ranges
+2026-12-26T12:33:25+08:00 OnePlus6 kernel:   node   0: [mem 0x0000000080000000-0x00000000856fffff]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel:   node   0: [mem 0x0000000085d00000-0x0000000085dfffff]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel:   node   0: [mem 0x0000000085f00000-0x0000000085fbffff]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel:   node   0: [mem 0x000000008c417000-0x000000008c4fffff]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel:   node   0: [mem 0x0000000097c00000-0x000000009d3fffff]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel:   node   0: [mem 0x000000009f800000-0x00000000bfffbfff]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel:   node   0: [mem 0x00000000bfffc000-0x00000000bfffffff]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel:   node   0: [mem 0x00000000c0000000-0x00000000f5afffff]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel:   node   0: [mem 0x00000000f5d02000-0x000000027c89ffff]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: Initmem setup node 0 [mem 0x0000000080000000-0x000000027c89ffff]
+2026-12-26T12:33:25+08:00 OnePlus6 kernel: On node 0, zone DMA: 1536 pages in unavailable ranges
+=== BOOT -2 LAST 40 (crashed boot) ===
+2026-12-26T12:02:49+08:00 OnePlus6 sshd-session[2588]: Disconnected from user root <private-ip> port 53780
+2026-12-26T12:03:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=119 clock_by_motion=true dart_frames=DSI-1=3 shell_moved_draws=DSI-1=3
+2026-12-26T12:03:32+08:00 OnePlus6 denial-session[1011]:  INFO deniald::render_audit: Touch sampling audit source="touch_input" window_ms=88 samples=11 interval_p5_us=5159 interval_p50_us=7830 interval_p95_us=10205 interval_max_us=10742 delivery_p50_us=974 delivery_p95_us=1449 delivery_p99_us=1449 d
+2026-12-26T12:03:33+08:00 OnePlus6 denial-session[1011]:  INFO deniald::render_audit: Touch sampling audit source="touch_input" window_ms=118 samples=12 interval_p5_us=7316 interval_p50_us=8696 interval_p95_us=9590 interval_max_us=24885 delivery_p50_us=377 delivery_p95_us=818 delivery_p99_us=818 del
+2026-12-26T12:04:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=60 clock_by_motion=true dart_frames=DSI-1=98 shell_moved_draws=DSI-1=98
+2026-12-26T12:05:20+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=80 clock_by_motion=true dart_frames=DSI-1=2 shell_moved_draws=DSI-1=2
+2026-12-26T12:07:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=99 clock_by_motion=true dart_frames=DSI-1=2 shell_moved_draws=DSI-1=2
+2026-12-26T12:08:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=60 clock_by_motion=true dart_frames=DSI-1=1 shell_moved_draws=DSI-1=1
+2026-12-26T12:09:12+08:00 OnePlus6 systemd[1]: Starting Location Lookup Service...
+2026-12-26T12:09:12+08:00 OnePlus6 geoclue[2700]: Failed to connect to avahi service: Daemon 不在运行
+2026-12-26T12:09:12+08:00 OnePlus6 systemd[1]: Started Location Lookup Service.
+2026-12-26T12:09:12+08:00 OnePlus6 denial-portal[1106]: 2026-12-26T04:09:12.646409Z  INFO registered as GeoClue's agent
+2026-12-26T12:09:12+08:00 OnePlus6 geoclue[2700]: Failed to connect to avahi service: Daemon 不在运行
+2026-12-26T12:09:15+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=75 clock_by_motion=true dart_frames=DSI-1=3 shell_moved_draws=DSI-1=3
+2026-12-26T12:09:16+08:00 OnePlus6 wpa_supplicant[1274]: wlan0: Reject scan trigger since one is already pending
+2026-12-26T12:10:14+08:00 OnePlus6 geoclue[2700]: Service not used for 60 seconds. Shutting down..
+2026-12-26T12:10:14+08:00 OnePlus6 systemd[1]: geoclue.service: Deactivated successfully.
+2026-12-26T12:11:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=104 clock_by_motion=true dart_frames=DSI-1=2 shell_moved_draws=DSI-1=1
+2026-12-26T12:12:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=60 clock_by_motion=true dart_frames=DSI-1=3 shell_moved_draws=DSI-1=3
+2026-12-26T12:14:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=119 clock_by_motion=true dart_frames=DSI-1=3 shell_moved_draws=DSI-1=3
+2026-12-26T12:15:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=60 clock_by_motion=true dart_frames=DSI-1=2 shell_moved_draws=DSI-1=2
+2026-12-26T12:17:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=119 clock_by_motion=true dart_frames=DSI-1=2 shell_moved_draws=DSI-1=2
+2026-12-26T12:17:54+08:00 OnePlus6 systemd-resolved[566]: Grace period over, resuming full feature set (UDP+EDNS0) for DNS server <private-ip>.
+2026-12-26T12:17:54+08:00 OnePlus6 systemd-resolved[566]: Using degraded feature set UDP instead of UDP+EDNS0 for DNS server <private-ip>.
+2026-12-26T12:18:22+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=82 clock_by_motion=true dart_frames=DSI-1=5 shell_moved_draws=DSI-1=5
+2026-12-26T12:20:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=97 clock_by_motion=true dart_frames=DSI-1=3 shell_moved_draws=DSI-1=3
+2026-12-26T12:20:02+08:00 OnePlus6 wpa_supplicant[1274]: wlan0: CTRL-EVENT-REGDOM-CHANGE init=BEACON_HINT type=UNKNOWN
+2026-12-26T12:20:02+08:00 OnePlus6 wpa_supplicant[1274]: wlan0: CTRL-EVENT-REGDOM-BEACON-HINT before freq=5200 max_tx_power=3000 no_ir=1
+2026-12-26T12:20:02+08:00 OnePlus6 wpa_supplicant[1274]: wlan0: CTRL-EVENT-REGDOM-BEACON-HINT after freq=5200 max_tx_power=3000
+2026-12-26T12:20:02+08:00 OnePlus6 wpa_supplicant[1274]: wlan0: CTRL-EVENT-REGDOM-CHANGE init=BEACON_HINT type=UNKNOWN
+2026-12-26T12:20:02+08:00 OnePlus6 wpa_supplicant[1274]: wlan0: CTRL-EVENT-REGDOM-BEACON-HINT before freq=5200 max_tx_power=3000 no_ir=1
+2026-12-26T12:20:02+08:00 OnePlus6 wpa_supplicant[1274]: wlan0: CTRL-EVENT-REGDOM-BEACON-HINT after freq=5200 max_tx_power=3000
+2026-12-26T12:22:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=119 clock_by_motion=true dart_frames=DSI-1=3 shell_moved_draws=DSI-1=3
+2026-12-26T12:23:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=60 clock_by_motion=true dart_frames=DSI-1=1 shell_moved_draws=DSI-1=1
+2026-12-26T12:25:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=120 clock_by_motion=true dart_frames=DSI-1=3 shell_moved_draws=DSI-1=3
+2026-12-26T12:26:21+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=81 clock_by_motion=true dart_frames=DSI-1=2 shell_moved_draws=DSI-1=2
+2026-12-26T12:28:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=98 clock_by_motion=true dart_frames=DSI-1=2 shell_moved_draws=DSI-1=2
+2026-12-26T12:29:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=60 clock_by_motion=true dart_frames=DSI-1=1 shell_moved_draws=DSI-1=1
+2026-12-26T12:31:00+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=119 clock_by_motion=true dart_frames=DSI-1=3 shell_moved_draws=DSI-1=3
+2026-12-26T12:32:13+08:00 OnePlus6 denial-session[1011]:  INFO deniald::frame_scheduler: shell frame clock interval_s=73 clock_by_motion=true dart_frames=DSI-1=2 shell_moved_draws=DSI-1=2
+=== BOOT -2 pstore/ramoops probe ===
+

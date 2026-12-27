@@ -1,0 +1,69 @@
+﻿=== cmdline ===
+rdinit=/init console=tty0 panic=0 clk_ignore_unused pd_ignore_unused
+=== battery uevent ===
+DEVTYPE=power_supply
+OF_NAME=bq27441-battery
+OF_FULLNAME=/soc@0/geniqup@ac0000/i2c@a88000/bq27441-battery@55
+OF_COMPATIBLE_0=ti,bq27411
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=bq27411-0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_TECHNOLOGY=Li-ion
+POWER_SUPPLY_VOLTAGE_MAX_DESIGN=4400000
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=3400000
+POWER_SUPPLY_VOLTAGE_NOW=3947000
+POWER_SUPPLY_CURRENT_NOW=1054000
+POWER_SUPPLY_CHARGE_FULL_DESIGN=3300000
+POWER_SUPPLY_CHARGE_FULL=1462000
+POWER_SUPPLY_CHARGE_NOW=163000
+POWER_SUPPLY_CONSTANT_CHARGE_CURRENT_MAX=1800000
+POWER_SUPPLY_ENERGY_FULL_DESIGN=12700000
+POWER_SUPPLY_CAPACITY=24
+POWER_SUPPLY_CAPACITY_LEVEL=Normal
+POWER_SUPPLY_TEMP=210
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_MANUFACTURER=Texas Instruments
+=== charger uevent ===
+DEVTYPE=power_supply
+OF_NAME=charger
+OF_FULLNAME=/soc@0/spmi@c440000/pmic@2/charger@1000
+OF_COMPATIBLE_0=qcom,pmi8998-charger
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=pmi8998-charger
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_HEALTH=Good
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_VOLTAGE_NOW=4648437
+POWER_SUPPLY_CURRENT_MAX=1275000
+POWER_SUPPLY_CURRENT_NOW=1031406
+POWER_SUPPLY_CHARGE_BEHAVIOUR=auto
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_USB_TYPE=Unknown SDP DCP [CDP]
+POWER_SUPPLY_MODEL_NAME=c440000.spmi:pmic@2:charger@1000
+POWER_SUPPLY_MANUFACTURER=Qualcomm
+=== battery related journal in crashed boot (-2) ===
+2026-12-26T01:06:00+08:00 OnePlus6 kernel: thermal_sys: Registered thermal governor 'step_wise'
+2026-12-26T01:06:00+08:00 OnePlus6 kernel: thermal_sys: Registered thermal governor 'power_allocator'
+2026-12-26T01:06:00+08:00 OnePlus6 kernel: bq27xxx-battery 10-0055: design-capacity has 3300
+2026-12-26T01:06:00+08:00 OnePlus6 kernel: bq27xxx-battery 10-0055: design-energy has 12700
+2026-12-26T01:06:00+08:00 OnePlus6 kernel: bq27xxx-battery 10-0055: terminate-voltage has 3400
+2026-12-26T01:06:02+08:00 OnePlus6 systemd[1]: Started Battery stats.
+2026-12-26T01:06:02+08:00 OnePlus6 battery-statsd[733]: battery-statsd: battery /sys/class/power_supply/bq27411-0, booking 7.3.10
+2026-12-26T01:06:03+08:00 OnePlus6 bluetoothd[725]: Battery Provider Manager created
+=== boot -1 battery logs ===
+Dec 26 12:33:25 OnePlus6 kernel: bq27xxx-battery 10-0055: design-capacity has 3300
+Dec 26 12:33:25 OnePlus6 kernel: bq27xxx-battery 10-0055: design-energy has 12700
+Dec 26 12:33:25 OnePlus6 kernel: bq27xxx-battery 10-0055: terminate-voltage has 3400
+=== boot reason vars in kernel log current ===
+[    0.576288] watchdog: NMI not fully supported
+[    0.576468] watchdog: Hard watchdog permanently disabled
+[    3.729505] systemd[1]: Using hardware watchdog /dev/watchdog0: 'qcom_wdt', version 0.
+[    3.730404] systemd[1]: Watchdog running with a hardware timeout of 30s.
+[    3.731326] systemd[1]: Watchdog: reading from /sys/dev/char/241:0/pretimeout_governor
+[    3.732196] systemd[1]: Watchdog running with a pretimeout of 10s with governor 'panic'.
+=== pstore/ramoops errors count ===
+0
+

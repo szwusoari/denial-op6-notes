@@ -1,0 +1,19 @@
+Only in /opt/linux-perpetua-7310/Documentation/devicetree/bindings/input: qcom,pmi8998-haptics.yaml
+Files /opt/pristine-7310/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml and /opt/linux-perpetua-7310/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml differ
+Files /opt/pristine-7310/MAINTAINERS and /opt/linux-perpetua-7310/MAINTAINERS differ
+Files /opt/pristine-7310/arch/arm64/boot/dts/qcom/pmi8998.dtsi and /opt/linux-perpetua-7310/arch/arm64/boot/dts/qcom/pmi8998.dtsi differ
+Files /opt/pristine-7310/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi and /opt/linux-perpetua-7310/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi differ
+Files /opt/pristine-7310/arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts and /opt/linux-perpetua-7310/arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts differ
+Files /opt/pristine-7310/drivers/input/misc/Kconfig and /opt/linux-perpetua-7310/drivers/input/misc/Kconfig differ
+Files /opt/pristine-7310/drivers/input/misc/Makefile and /opt/linux-perpetua-7310/drivers/input/misc/Makefile differ
+Only in /opt/linux-perpetua-7310/drivers/input/misc: qcom-pmi8998-haptics.c
+Files /opt/pristine-7310/drivers/net/wireless/ath/ath10k/snoc.c and /opt/linux-perpetua-7310/drivers/net/wireless/ath/ath10k/snoc.c differ
+Files /opt/pristine-7310/drivers/power/supply/bq27xxx_battery.c and /opt/linux-perpetua-7310/drivers/power/supply/bq27xxx_battery.c differ
+Files /opt/pristine-7310/drivers/power/supply/qcom_smbx.c and /opt/linux-perpetua-7310/drivers/power/supply/qcom_smbx.c differ
+Only in /opt/linux-perpetua-7310/include/dt-bindings/input: qcom,haptics.h
+Files /opt/pristine-7310/scripts/dtc/include-prefixes/arm64/qcom/pmi8998.dtsi and /opt/linux-perpetua-7310/scripts/dtc/include-prefixes/arm64/qcom/pmi8998.dtsi differ
+Files /opt/pristine-7310/scripts/dtc/include-prefixes/arm64/qcom/sdm845-oneplus-common.dtsi and /opt/linux-perpetua-7310/scripts/dtc/include-prefixes/arm64/qcom/sdm845-oneplus-common.dtsi differ
+Files /opt/pristine-7310/scripts/dtc/include-prefixes/arm64/qcom/sdm845-oneplus-enchilada.dts and /opt/linux-perpetua-7310/scripts/dtc/include-prefixes/arm64/qcom/sdm845-oneplus-enchilada.dts differ
+Only in /opt/linux-perpetua-7310/scripts/dtc/include-prefixes/dt-bindings/input: qcom,haptics.h
+Files /opt/pristine-7310/sound/soc/codecs/wcd934x.c and /opt/linux-perpetua-7310/sound/soc/codecs/wcd934x.c differ
+Files /opt/pristine-7310/sound/soc/qcom/sdm845.c and /opt/linux-perpetua-7310/sound/soc/qcom/sdm845.c differ

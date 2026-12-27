@@ -1,0 +1,16 @@
+﻿2026-12-27T13:30:00+08:00
+ 13:30:00 up 7 min,  2 users,  load average: 0.59, 0.40, 0.19
+7.4.0+
+running
+--- early power / msa logs ---
+Dec 27 13:04:07 OnePlus6 kernel: ath10k_snoc 18800000.wifi: early power on ok
+--- ath10k errors ---
+--- wcd busy/error after boot ---
+Dec 27 13:04:09 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: SLIM_TX6 PORT is busy
+Dec 27 13:04:09 OnePlus6 kernel: wcd934x-codec wcd934x-codec.1.auto: SLIM_TX6 PORT is busy
+--- zram/slot ---
+NAME       ALGORITHM DISKSIZE DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd          3.7G   4K   40B   12K         [SWAP]
+Slot b: marked successful.
+--- interfaces ---
+

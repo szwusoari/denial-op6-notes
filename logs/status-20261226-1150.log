@@ -1,0 +1,95 @@
+﻿=== DMAIL FULL BOOT LOG ===
+Dec 26 11:28:06 OnePlus6 dmail[718]: dmail: failed: modem-setup: exit status: 1
+Dec 26 11:28:06 OnePlus6 dmail[770]: modem-setup: no modem remoteproc
+Dec 26 01:06:02 OnePlus6 dmail[718]: dmail: on the system bus
+Dec 26 01:06:02 OnePlus6 dmail[718]: dmail: NMEA: serving /run/dmail/nmea.sock
+Dec 26 01:06:02 OnePlus6 dmail[718]: dmail: device file /etc/dmail/device.toml
+Dec 26 01:06:02 OnePlus6 systemd[1]: Started Modem service.
+Dec 26 01:06:02 OnePlus6 systemd[1]: Starting Modem service...
+=== REMOTEPROC ===
+total 0
+lrwxrwxrwx 1 root root 0 Aug 12  1970 remoteproc0 -> ../../devices/platform/remoteproc-adsp/remoteproc/remoteproc0
+lrwxrwxrwx 1 root root 0 Aug 12  1970 remoteproc1 -> ../../devices/platform/remoteproc-cdsp/remoteproc/remoteproc1
+lrwxrwxrwx 1 root root 0 Aug 12  1970 remoteproc2 -> ../../devices/platform/soc@0/5c00000.remoteproc/remoteproc/remoteproc2
+lrwxrwxrwx 1 root root 0 Aug 12  1970 remoteproc3 -> ../../devices/platform/soc@0/4080000.remoteproc/remoteproc/remoteproc3
+remoteproc0: name=adsp state=running
+remoteproc1: name=cdsp state=running
+remoteproc2: name=slpi state=running
+remoteproc3: name=4080000.remoteproc state=running
+=== DMAILCTL ===
+usage: dmailctl services
+       dmailctl status
+       dmailctl number
+       dmailctl unlock
+       dmailctl sms routes
+       dmailctl sms listen
+       dmailctl sms send NUMBER|self TEXT
+       dmailctl data up APN
+       dmailctl watch
+       dmailctl radio cycle
+       dmailctl volte on|off
+       dmailctl location [raw]
+       dmailctl xtra [FILE]
+=== DMAILCTL STATUS ===
+modem: shutting down
+imei 1: valid
+imei 2: valid
+sessions: primary none, secondary none
+sim 1: empty
+sim 2: empty
+network: searching, none, packet detached
+usage Some(1) (1 voice, 2 data centric), voice domain Some(3) (2 cs, 3 ps preferred)
+signal: none
+=== DMESG MODEM ===
+[    2.627885] qcom,fastrpc remoteproc-cdsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: no reserved DMA memory for FASTRPC
+[    2.633177] platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@1: Adding to iommu group 13
+[    2.639282] platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@2: Adding to iommu group 14
+[    2.645103] platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 15
+[    2.650040] platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 16
+[    2.655878] platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 17
+[    2.661577] platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@6: Adding to iommu group 18
+[    2.667013] platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@7: Adding to iommu group 19
+[    2.672855] platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@8: Adding to iommu group 20
+[    2.773595] qcom,fastrpc 5c00000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node fastrpc
+[    2.775542] remoteproc remoteproc2: remote processor slpi is now up
+[    2.832843] qcom,fastrpc remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: no reserved DMA memory for FASTRPC
+[    2.834916] remoteproc remoteproc0: remote processor adsp is now up
+[    2.835454] platform remoteproc-adsp:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 21
+[    2.840937] platform remoteproc-adsp:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 22
+[    2.858916] qcom,apr remoteproc-adsp:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:3
+[    2.862614] qcom,apr remoteproc-adsp:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:4
+[    2.867759] qcom,apr remoteproc-adsp:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:7
+[    2.873109] platform remoteproc-adsp:glink-edge:apr:service@7:dais: Adding to iommu group 23
+[    2.880046] qcom,apr remoteproc-adsp:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:8
+[    3.594980] [init] op6-modem.service enabled
+[    6.485684] ipa 1e40000.ipa: channel 4 limited to 256 TREs
+[    6.489528] ipa 1e40000.ipa: IPA driver initialized
+[    6.562563] ipa 1e40000.ipa: IPA driver setup completed successfully
+[    7.590446] remoteproc remoteproc3: powering up 4080000.remoteproc
+[    7.594471] remoteproc remoteproc3: Booting fw image qcom/sdm845/OnePlus/enchilada/mba.mbn, size 242400
+[    7.794817] ipa 1e40000.ipa: received modem starting event
+[    7.886706] qcom-q6v5-mss 4080000.remoteproc: MBA booted without debug policy, loading mpss
+[    9.614235] ipa 1e40000.ipa: received modem running event
+[    9.618504] remoteproc remoteproc3: remote processor 4080000.remoteproc is now up
+=== PHONEWAVE-DROIDLOOM ===
+○ phonewave-droidloom.service - Set Droidloom up for the phone's user
+     Loaded: loaded (/usr/lib/systemd/system/phonewave-droidloom.service; enabled; preset: enabled)
+     Active: inactive (dead)
+  Condition: start condition unmet at Sat 2026-12-26 01:06:03 CST; 10h ago
+             └─ ConditionPathExists=!/etc/droidloom/cell.json was not met
+
+Dec 26 01:06:03 OnePlus6 systemd[1]: Set Droidloom up for the phone's user skipped, unmet condition check ConditionPathExists=!/etc/droidloom/cell.json
+=== BOOT -1 END ===
+Dec 26 00:50:00 OnePlus6 denial-session[1018]:  INFO deniald::frame_scheduler: shell frame clock interval_s=60 clock_by_motion=true dart_frames=DSI-1=1 shell_moved_draws=DSI-1=1
+Dec 26 00:52:00 OnePlus6 denial-session[1018]:  INFO deniald::frame_scheduler: shell frame clock interval_s=119 clock_by_motion=true dart_frames=DSI-1=2 shell_moved_draws=DSI-1=2
+Dec 26 00:53:00 OnePlus6 denial-session[1018]:  INFO deniald::frame_scheduler: shell frame clock interval_s=60 clock_by_motion=true dart_frames=DSI-1=1 shell_moved_draws=DSI-1=1
+Dec 26 00:55:00 OnePlus6 denial-session[1018]:  INFO deniald::frame_scheduler: shell frame clock interval_s=119 clock_by_motion=true dart_frames=DSI-1=2 shell_moved_draws=DSI-1=2
+Dec 26 00:56:00 OnePlus6 denial-session[1018]:  INFO deniald::frame_scheduler: shell frame clock interval_s=60 clock_by_motion=true dart_frames=DSI-1=1 shell_moved_draws=DSI-1=1
+Dec 26 00:58:00 OnePlus6 denial-session[1018]:  INFO deniald::frame_scheduler: shell frame clock interval_s=120 clock_by_motion=true dart_frames=DSI-1=2 shell_moved_draws=DSI-1=2
+Dec 26 00:59:55 OnePlus6 systemd-resolved[573]: Grace period over, resuming full feature set (UDP+EDNS0) for DNS server <private-ip>.
+Dec 26 00:59:55 OnePlus6 systemd-resolved[573]: Using degraded feature set UDP instead of UDP+EDNS0 for DNS server <private-ip>.
+Dec 26 01:00:00 OnePlus6 denial-session[1018]:  INFO deniald::frame_scheduler: shell frame clock interval_s=119 clock_by_motion=true dart_frames=DSI-1=2 shell_moved_draws=DSI-1=2
+Dec 26 01:02:00 OnePlus6 denial-session[1018]:  INFO deniald::frame_scheduler: shell frame clock interval_s=120 clock_by_motion=true dart_frames=DSI-1=2 shell_moved_draws=DSI-1=2
+Dec 26 01:03:00 OnePlus6 denial-session[1018]:  INFO deniald::frame_scheduler: shell frame clock interval_s=60 clock_by_motion=true dart_frames=DSI-1=1 shell_moved_draws=DSI-1=1
+Dec 26 01:05:00 OnePlus6 denial-session[1018]:  INFO deniald::frame_scheduler: shell frame clock interval_s=119 clock_by_motion=true dart_frames=DSI-1=2 shell_moved_draws=DSI-1=2
+

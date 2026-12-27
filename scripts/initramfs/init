@@ -1,0 +1,308 @@
+#!/bin/busybox sh
+# OnePlus 6 (enchilada) bring-up init.
+#   * uses the USB gadget serial port as a rescue shell
+#   * mounts the real root filesystem from the GPT image in /dev/sda18
+#   * switches to it when /newroot/boot-now exists (or when VERBOSE boot)
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+/bin/busybox --install -s /bin 2>/dev/null
+mount -t proc none /proc
+mount -t sysfs none /sys
+mount -t devtmpfs none /dev
+KREL=$(cat /proc/sys/kernel/osrelease 2>/dev/null)
+[ -n "$KREL" ] || KREL=7.3.7
+
+# USB gadget built at runtime from configfs: ACM gives ttyGS0 for this console,
+# RNDIS gives usb0 for SSH. The PR kernel.config has no USB_G_SERIAL (a built-in
+# legacy gadget would claim the only UDC and block user space configfs gadgets).
+mkdir -p /sys/kernel/config 2>/dev/null
+mount -t configfs none /sys/kernel/config 2>/dev/null
+kmsg() { printf '[init] %s\n' "$*" > /dev/kmsg 2>/dev/null; }
+setup_usb_gadget() {
+  G=/sys/kernel/config/usb_gadget/g1
+  [ -d "$G" ] || mkdir -p "$G" 2>/tmp/uerr || { kmsg "usb setup: mkdir $G failed: $(cat /tmp/uerr 2>/dev/null)"; return 1; }
+  echo 0x0525 > "$G/idVendor" 2>/dev/null
+  echo 0xa4a7 > "$G/idProduct" 2>/dev/null
+  echo 0x0100 > "$G/bcdDevice" 2>/dev/null
+  mkdir -p "$G/strings/0x409" "$G/configs/c.1/strings/0x409" 2>/tmp/uerr || { kmsg "usb setup: mkdir strings/configs failed: $(cat /tmp/uerr 2>/dev/null)"; return 1; }
+  echo <device-serial> > "$G/strings/0x409/serialnumber" 2>/dev/null
+  echo OnePlus > "$G/strings/0x409/manufacturer" 2>/dev/null
+  echo Perpetua > "$G/strings/0x409/product" 2>/dev/null
+  echo "acm+rndis" > "$G/configs/c.1/strings/0x409/configuration" 2>/dev/null
+  mkdir -p "$G/functions/acm.usb0" "$G/functions/rndis.usb0" 2>/tmp/uerr || { kmsg "usb setup: mkdir functions failed: $(cat /tmp/uerr 2>/dev/null)"; return 1; }
+  [ -e "$G/configs/c.1/acm.usb0" ] || ln -s "$G/functions/acm.usb0" "$G/configs/c.1/acm.usb0" 2>/tmp/uerr || { kmsg "usb setup: link acm failed: $(cat /tmp/uerr 2>/dev/null)"; return 1; }
+  [ -e "$G/configs/c.1/rndis.usb0" ] || ln -s "$G/functions/rndis.usb0" "$G/configs/c.1/rndis.usb0" 2>/tmp/uerr || { kmsg "usb setup: link rndis failed: $(cat /tmp/uerr 2>/dev/null)"; return 1; }
+  return 0
+}
+bind_usb_gadget() {
+  G=/sys/kernel/config/usb_gadget/g1
+  # configfs attributes always report size 4096, so '[ -s UDC ]' is always true;
+  # test the read-back content instead.
+  [ -n "$(cat "$G/UDC" 2>/dev/null)" ] && return 0
+  UDC=""
+  for u in /sys/class/udc/*; do
+    [ -e "$u" ] && UDC=${u##*/} && break
+  done
+  [ -n "$UDC" ] || return 1
+  # A built-in gadget (on this kernel g_serial already owns the UDC and
+  # provides the ttyGS0 console) leaves configfs unable to bind the same UDC.
+  if [ -n "$(cat "/sys/class/udc/$UDC/function" 2>/dev/null)" ]; then
+    return 0
+  fi
+  if ! echo "$UDC" > "$G/UDC" 2>/tmp/ubind.err; then
+    kmsg "usb gadget: bind '$UDC' failed: $(cat /tmp/ubind.err 2>/dev/null)"
+    return 1
+  fi
+  return 0
+}
+setup_usb_gadget
+# The UDC can be registered after init starts (deferred probe of the dwc3 PHYs),
+# so wait for it instead of writing UDC once and giving up.
+i=0
+while [ "$i" -lt 30 ]; do
+  bind_usb_gadget && break
+  i=$((i+1))
+  # If the UDC is already registered, a failed bind (for example EBUSY when no
+  # USB host is attached) does not need the full 30 s deferred-probe window.
+  if ls /sys/class/udc/* >/dev/null 2>&1; then
+    [ "$i" -ge 3 ] && break
+  fi
+  sleep 1
+done
+kmsg "usb gadget: udc=$(ls /sys/class/udc 2>/dev/null | tr '\n' ' ') bound=$(cat /sys/kernel/config/usb_gadget/g1/UDC 2>/dev/null)"
+# Link-local address for SSH over the RNDIS interface (host side gets APIPA).
+command -v ip >/dev/null 2>&1 && {
+  ip link set usb0 up 2>/dev/null
+  ip addr add 169.254.42.2/16 dev usb0 2>/dev/null
+}
+
+LOG=/dev/ttyGS0
+i=0
+while [ ! -c "$LOG" ] && [ "$i" -lt 60 ]; do i=$((i+1)); sleep 1; done
+
+out() { printf '[init] %s\n' "$*" >> "$LOG" 2>/dev/null; printf '[init] %s\n' "$*" > /dev/kmsg 2>/dev/null; }
+
+# Root filesystem: /dev/sda18 holds a GPT disk image (4K logical sectors) whose
+# second partition is the root filesystem. Its byte offset is start_sector*4096.
+PART_OFF=${PART_OFF:-511705088}
+NEWROOT=/newroot
+
+out "=========== PERPETUA INIT ==========="
+out "kernel: $(cat /proc/version)"
+out "model : $(tr '\0' ' ' < /sys/firmware/devicetree/base/model 2>/dev/null)"
+out "cmdline: $(cat /proc/cmdline)"
+
+setsid /bin/sh -i < "$LOG" > "$LOG" 2>&1 &
+sleep 0.2
+out "rescue shell on $LOG"
+
+mkdir -p $NEWROOT
+# Find the real root: a mountable ext4 that actually contains an init.
+ROOT_OK=0
+ROOT_SRC=""
+try_root() {
+  # $1 = device, $2 = how we got it
+  mount -t ext4 -o ro "$1" $NEWROOT 2>/tmp/err || return 1
+  if [ -x $NEWROOT/sbin/init ] || [ -x $NEWROOT/init ]; then
+    umount $NEWROOT 2>/dev/null
+    mount -t ext4 "$1" $NEWROOT 2>/tmp/err || mount -t ext4 -o ro "$1" $NEWROOT 2>/tmp/err
+    ROOT_OK=1; ROOT_SRC="$2"
+    return 0
+  fi
+  out "skip $1 ($2): mounted but no init"
+  umount $NEWROOT 2>/dev/null
+  return 1
+}
+if [ "$ROOT_OK" = 0 ] && [ -b /dev/sda17 ]; then try_root /dev/sda17 "sda17 userdata"; fi
+if [ "$ROOT_OK" = 0 ] && [ -b /dev/sda18 ]; then
+  try_root /dev/sda18 "sda18 whole"
+  if [ "$ROOT_OK" = 0 ]; then
+    losetup -d /dev/loop1 2>/dev/null
+    if losetup -o "$PART_OFF" /dev/loop1 /dev/sda18 2>/tmp/err; then
+      try_root /dev/loop1 "sda18+$PART_OFF"
+    fi
+  fi
+fi
+if [ "$ROOT_OK" = 1 ]; then out "ROOT MOUNTED: $ROOT_SRC"; else out "root mount failed: $(cat /tmp/err)"; fi
+
+# Display state for the log: the DSI controller must have bound for /dev/dri.
+if [ -d /dev/dri ]; then
+  out "dri: $(ls /dev/dri | tr '\n' ' ')"
+else
+  out "dri: missing (display did not bind)"
+  dmesg | grep -i 'deferred probe' | head -5 >> "$LOG" 2>/dev/null
+fi
+
+if [ -x $NEWROOT/sbin/init ] && [ -d $NEWROOT/etc ]; then
+  # The target /etc/fstab wants a vfat /boot by UUID which does not exist as a
+  # block device here: systemd waits for it and drops into emergency mode.
+  if [ -f $NEWROOT/etc/fstab ]; then
+    sed -i -E 's|^([^#]*UUID=E6FA-5E0C.*)$|#\1|' $NEWROOT/etc/fstab 2>/dev/null
+    out "fstab /boot entry disabled"
+  fi
+  # Emergency console refuses to start with a locked root account.
+  if [ -f $NEWROOT/etc/shadow ]; then
+    sed -i -E 's|^root:!:|root::|' $NEWROOT/etc/shadow 2>/dev/null
+    out "root account unlocked for console"
+  fi
+  mkdir -p $NEWROOT/boot $NEWROOT/var/log
+  # Keep the kernel log of this boot: it is the only trace left if the machine
+  # dies later during shutdown (no journal, no pstore yet).
+  dmesg > $NEWROOT/var/log/last-initramfs-early.log 2>/dev/null && \
+    out "early dmesg saved to /var/log/last-initramfs-early.log"
+  # Anything the previous boot left in pstore lands next to it.
+  if [ -d /sys/fs/pstore ]; then
+    for f in /sys/fs/pstore/*; do
+      [ -f "$f" ] && cat "$f" >> $NEWROOT/var/log/last-pstore.log 2>/dev/null
+    done
+    [ -f $NEWROOT/var/log/last-pstore.log ] && out "pstore copied to /var/log/last-pstore.log"
+  fi
+  sync
+  mount --bind /proc $NEWROOT/proc 2>/dev/null
+  mount --bind /sys $NEWROOT/sys 2>/dev/null
+  mount --bind /dev $NEWROOT/dev 2>/dev/null
+  out "root filesystem looks good"
+  # DSPs + IPC router must come up before user space (the sensor service talks
+  # to SLPI over AF_QIPCRTR).  They are modules on purpose: their firmwares
+  # (adsp/slpi/cdsp .mbn) live on the real root filesystem, so the drivers have
+  # to probe *after* the firmware tree below is bind-mounted over /lib/firmware.
+  if [ -d $NEWROOT/usr/lib/firmware ]; then
+    mkdir -p /lib/firmware
+    mount --bind $NEWROOT/usr/lib/firmware /lib/firmware 2>/dev/null && \
+      out "firmware bind-mounted from rootfs"
+  fi
+  if [ -d /lib/modules ]; then
+    # Exact load order = modprobe --show-depends order; each module below needs
+    # symbols exported by the previous ones (glink -> common -> sysmon -> q6v5).
+    for m in reset-qcom-pdc qrtr qrtr-smd qcom_glink_smem qcom_common qcom_pd_mapper qcom_sysmon qcom_q6v5 qcom_pil_info qmi_tmd qcom_q6v5_pas qcom_q6v5_adsp qcom_q6v5_mss; do
+      [ -f "/lib/modules/$KREL/extra/$m.ko" ] || continue
+      if modprobe -q -d / "$m" 2>>"$LOG"; then out "modprobe $m: ok"; else
+        insmod "/lib/modules/$KREL/extra/$m.ko" 2>>"$LOG" && out "insmod $m: ok" || out "insmod $m: failed"
+      fi
+    done
+    # Wait for ADSP to be running (usually <0.5 s) instead of a fixed 3 s sleep.
+    i=0
+    while [ "$i" -lt 30 ]; do
+      r=""
+      for x in /sys/class/remoteproc/remoteproc*; do
+        case "$(cat "$x/firmware" 2>/dev/null)" in
+          *adsp.mbn*) r="$x" ;;
+        esac
+      done
+      [ -n "$r" ] && grep -q running "$r/state" 2>/dev/null && break
+      i=$((i+1)); sleep 0.1
+    done
+
+    modprobe slim-qcom-ngd-ctrl 2>>"$LOG" && out "slimbus ngd modprobe: ok" || \
+      { insmod /lib/modules/$KREL/extra/slim-qcom-ngd-ctrl.ko 2>>"$LOG" && out "slimbus ngd insmod: ok" || out "slimbus ngd load: failed"; }
+    # Wait for the WCD934x codec to enumerate on SLIMbus (normally 0.1 s).
+    i=0
+    while [ "$i" -lt 20 ] && [ ! -e /sys/bus/slimbus/devices/217:250:1:0 ]; do
+      i=$((i+1)); sleep 0.1
+    done
+    if [ -f "/lib/modules/$KREL/extra/snd-soc-sdm845.ko" ]; then
+      modprobe snd-soc-sdm845 2>>"$LOG" && out "audio modprobe sdm845: ok" || out "audio modprobe sdm845: failed"
+      for a in soundwire-bus snd-soc-wcd-common snd-soc-wcd-classh snd-soc-wcd-mbhc snd-soc-rl6231 snd-soc-rt5663 snd-soc-rt5682 snd-soc-qcom-common snd-soc-qcom-sdw snd-soc-max98927 snd-soc-wcd934x snd-soc-sdm845; do
+          [ -f "/lib/modules/$KREL/extra/$a.ko" ] || continue
+          insmod "/lib/modules/$KREL/extra/$a.ko" 2>>"$LOG" && out "audio insmod $a: ok" || out "audio insmod $a: failed"
+      done
+    else
+      out "audio: built into the kernel"
+    fi
+    dmesg | grep -iE 'remoteproc|adsp|slpi|qrtr|mss|modem' | tail -15 >> "$LOG" 2>/dev/null
+  fi
+  # WCN3990: the SNOC glue is a module too, loaded here so that the firmware
+  # tree is already in place (ath10k_core/cfg80211/mac80211 are built in).
+  if [ -f /lib/modules/$KREL/extra/ath10k_snoc.ko ]; then
+    out "ath10k ko md5: $(md5sum /lib/modules/$KREL/extra/ath10k_snoc.ko 2>/dev/null | cut -d' ' -f1)"
+    insmod /lib/modules/$KREL/extra/ath10k_snoc.ko 2>>"$LOG" \
+      && out "insmod ath10k_snoc: ok" || out "insmod ath10k_snoc: failed"
+    dmesg | grep -iE 'ath10k|wcn3990|wifi' | tail -12 >> "$LOG" 2>/dev/null
+  fi
+  # WCN3990 Bluetooth: the serdev BT node lives on uart6; bluetooth core,
+  # crypto ECDH and the hci_uart/btqca/btbcm stack are modules.  Order matters
+  # (hci_uart needs symbols from btbcm and btqca).
+  for b in ecc ecdh_generic bluetooth btbcm btrtl btqca hci_uart rfcomm bnep hidp; do
+    if [ -f /lib/modules/$KREL/extra/$b.ko ]; then
+      insmod /lib/modules/$KREL/extra/$b.ko 2>>"$LOG" && out "bt insmod $b: ok" || out "bt insmod $b: failed"
+    fi
+  done
+  # The WCN3990 firmware download (qca/crbtfw21.tlv + crnv21.bin) runs in a
+  # kernel workqueue and completes on its own after we switch root; it must
+  # not hold the boot.
+  # Keep the modules on disk too, so they can be reloaded (or the stack debugged)
+  # from user space without rebuilding the initramfs.
+  if [ -d /lib/modules/$KREL/extra ]; then
+    mkdir -p $NEWROOT/lib/modules/$KREL/extra
+    cp -f /lib/modules/$KREL/extra/*.ko $NEWROOT/lib/modules/$KREL/extra/ 2>/dev/null && \
+      out "modules copied to rootfs"
+  fi
+  # Modem userspace helpers (rmtfs serves the modem partitions, tqftpserv the
+  # carrier config).  The units ship "static" (no [Install]), so link them in
+  # by hand; ath10k's WLFW QMI service lives on the modem (MPSS).
+  mkdir -p $NEWROOT/etc/systemd/system/multi-user.target.wants
+  for u in rmtfs.service tqftpserv.service bluetooth.service; do
+    if [ -f $NEWROOT/usr/lib/systemd/system/$u ]; then
+      ln -sf /usr/lib/systemd/system/$u $NEWROOT/etc/systemd/system/multi-user.target.wants/$u
+      out "enabled $u"
+    fi
+  done
+  # OnePlus 6 has no working Bluetooth audio playback path (no PulseAudio/
+  # PipeWire), so do not let BlueZ advertise A2DP/AVRCP: otherwise Android
+  # phones classify the device as car/hands-free kit and route their media
+  # audio here (resulting in silence).  Keep BLE/PAN/OBEX working.
+  mkdir -p $NEWROOT/etc/systemd/system/bluetooth.service.d
+  cat > $NEWROOT/etc/systemd/system/bluetooth.service.d/10-noaudio.conf <<'UNIT'
+[Service]
+ExecStart=
+ExecStart=/usr/lib/bluetooth/bluetoothd --noplugin=a2dp,avrcp
+UNIT
+  # The modem (MPSS) is not auto-booted (q6v5_mss sets rproc->auto_boot=false
+  # and its firmware lives on the rootfs), so start it once rmtfs/tqftpserv
+  # are up; the WLAN firmware runs on the modem and exposes the WLFW QMI
+  # service that ath10k_snoc waits for.
+  mkdir -p $NEWROOT/usr/local/bin $NEWROOT/etc/systemd/system/multi-user.target.wants
+  cat > $NEWROOT/usr/local/bin/op6-modem-start <<'UNIT'
+#!/bin/sh
+for r in /sys/class/remoteproc/remoteproc*; do
+  case "$(cat "$r/firmware" 2>/dev/null)" in
+    *mba.mbn*) echo start > "$r/state" ;;
+  esac
+done
+UNIT
+  chmod 755 $NEWROOT/usr/local/bin/op6-modem-start
+  cat > $NEWROOT/etc/systemd/system/op6-modem.service <<'UNIT'
+[Unit]
+Description=Boot the Qualcomm modem (MPSS) for WLAN
+After=rmtfs.service tqftpserv.service
+Wants=rmtfs.service tqftpserv.service
+
+[Service]
+Type=simple
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/op6-modem-start
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+  ln -sf /etc/systemd/system/op6-modem.service $NEWROOT/etc/systemd/system/multi-user.target.wants/op6-modem.service
+  out "op6-modem.service enabled"
+  n=0
+  while [ $n -lt 240 ]; do
+    if [ -f $NEWROOT/boot-now ] || [ "${AUTO:-1}" = 1 ]; then
+      out "switch_root -> $NEWROOT/sbin/init"
+      # Full boot log including module/audio/wifi/BT load timing for the next
+      # boot's analysis (the early copy above only reaches the root mount).
+      dmesg > $NEWROOT/var/log/last-initramfs-boot.log 2>/dev/null
+      sync
+      exec switch_root $NEWROOT /sbin/init
+    fi
+    sleep 5
+    n=$((n+1))
+  done
+  out "no boot-now after 20 min, staying in initramfs"
+else
+  out "root filesystem does not look bootable"
+fi
+
+out "init idle; shell is live on $LOG"
+while true; do sleep 600; done

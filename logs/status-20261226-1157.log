@@ -1,0 +1,11 @@
+﻿=== DMAIL BACKUPS ===
+total 4
+-rwxr-xr-x 1 root root 3873 Dec 19 20:52 modem-setup.orig
+/root/backup-dmail-20261219
+=== WORKSPACE COPY CANDIDATES ===
+=== CUSTOM FILES ===
+-rw-r--r-- 1 root root   34188 Dec 25 22:24 /lib/firmware/qcom/a630_sqe.fw
+-rwxr-xr-x 1 root root 3908392 Dec 19 19:33 /usr/lib/libx265.so.217
+-rw-r--r-- 1 root root    4339 Dec 20 15:07 /usr/share/alsa/ucm2/Qualcomm/sdm845/HiFi.conf
+=== USER SESSION ===
+

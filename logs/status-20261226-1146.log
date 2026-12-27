@@ -1,0 +1,77 @@
+﻿=== TIME/HOST ===
+2026-12-26T11:45:09+08:00
+ 11:45:09 up 17 min,  2 users,  load average: 0.02, 0.05, 0.07
+Linux OnePlus6 7.3.10 #1 SMP PREEMPT Fri Dec 25 22:17:24 CST 2026 aarch64 GNU/Linux
+PRETTY_NAME="Arch Linux ARM"
+BUILD_ID=rolling
+=== BOOT ===
+2026-12-26 11:27:27
+         system boot  Dec 26 01:05
+Startup finished in 3.713s (kernel) + 4.201s (userspace) = 7.914s 
+graphical.target reached after 4.199s in userspace.
+=== BOOT_B HASH ===
+9fbcbd0c9e9a0d564c87b5bd6d41d0bca0e704415f7600e5fdc259318033b9d0  /dev/disk/by-partlabel/boot_b
+=== SYSTEMD ===
+running
+failed_units:
+denial=active deniald=inactive hapticd=active dmail=active bluetooth=active NetworkManager=active systemd-timesyncd=active zram-swap=active systemd-modules-load=active neard=active denial-packages=inactive denial-clock-wake=active usb-sleep-inhibit=active droidloomd=inactive sshd=active 
+=== USER UNITS ===
+app-geoclue\x2ddemo\x2dagent.desktop.disabled@autostart.service loaded failed failed Geoclue Demo agent
+active active active active
+=== POWER ===
+bq27411-0 type=Battery capacity=6 status=Charging
+pmi8998-charger type=USB capacity= status=Charging
+=== NET ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+rmnet_ipa0       DOWN           
+wlan0            UP             <private-ip>/24 <link-local-v6>/64 
+default via <private-ip> dev wlan0 proto dhcp src <private-ip> metric 600 
+<private-ip>/24 dev wlan0 proto kernel scope link src <private-ip> metric 600 
+Connected to <mac> (on wlan0)
+	SSID: <ssid>
+	freq: 5180.0
+	RX: 12255858 bytes (11369 packets)
+	TX: 212323 bytes (2002 packets)
+=== MODEM / SIM ===
+mmcli not installed
+DEVICE         TYPE      STATE                   CONNECTION 
+wlan0          wifi      connected               <ssid>    
+lo             loopback  connected (externally)  lo         
+p2p-dev-wlan0  wifi-p2p  disconnected            --         
+rmnet_ipa0     wwan      unmanaged               --         
+0: hci0: Bluetooth
+	Soft blocked: no
+	Hard blocked: no
+1: nfc0: NFC
+	Soft blocked: no
+	Hard blocked: no
+2: phy0: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+=== KERNEL LOG ===
+Dec 26 01:06:00 OnePlus6 kernel: dwc3 a600000.usb: remote wakeup not configured
+Dec 26 01:06:00 OnePlus6 kernel: dwc3 a600000.usb: remote wakeup not configured
+Dec 26 01:06:00 OnePlus6 kernel: dwc3 a600000.usb: remote wakeup not configured
+Dec 26 01:06:00 OnePlus6 kernel: dwc3 a600000.usb: remote wakeup not configured
+Dec 26 01:06:00 OnePlus6 kernel: dwc3 a600000.usb: remote wakeup not configured
+Dec 26 01:06:00 OnePlus6 kernel: dwc3 a600000.usb: remote wakeup not configured
+Dec 26 01:06:00 OnePlus6 kernel: dwc3 a600000.usb: remote wakeup not configured
+Dec 26 01:06:00 OnePlus6 kernel: dwc3 a600000.usb: remote wakeup not configured
+Dec 26 01:06:02 OnePlus6 kernel: dwc3 a600000.usb: request 00000000ef0e737a was not queued to ep1in
+Dec 26 01:06:05 OnePlus6 kernel:  MultiMedia1: ASoC: no backend DAIs enabled for MultiMedia1, possibly missing ALSA mixer-based routing or UCM profile
+dpu_errors=0
+kernel_warnings=263
+=== MEM / BOOTS ===
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       1.3Gi       6.0Gi       288Mi       758Mi       6.0Gi
+ -3 910e256e4ffc44be8d6a30a83e28fd52 Fri 2026-12-25 22:20:31 CST Fri 2026-12-25 22:46:24 CST
+ -2 234024e6f9554e93ac8ff5a417524d0c Fri 2026-12-25 22:46:25 CST Fri 2026-12-25 23:29:21 CST
+ -1 e74b3c2fcc0f42d2ab6358184a0934df Fri 2026-12-25 23:29:22 CST Sat 2026-12-26 01:05:00 CST
+  0 464b572373e44c0891d17cd594593964 Sat 2026-12-26 01:06:00 CST Sat 2026-12-26 11:45:10 CST
+=== COMPOSITOR ===
+      1 Xwayland
+      1 deniald
+=== SLOT ===
+Slot b: marked successful.
+=== DROIDLOOM ===
+

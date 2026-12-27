@@ -1,0 +1,47 @@
+--- /opt/linux-perpetua-740/drivers/power/supply/qcom_smbx.c	2026-12-27 13:07:17.287974198 +0800
++++ /opt/linux-perpetua-7310/drivers/power/supply/qcom_smbx.c	2026-12-12 16:59:21.166769466 +0800
+@@ -619,7 +619,7 @@
+ 	}
+ 
+ 	if (IS_ERR(chan)) {
+-		dev_err(chip->dev, "Failed to chan, err = %pe", chan);
++		dev_err(chip->dev, "Failed to chan, err = %li", PTR_ERR(chan));
+ 		return PTR_ERR(chan);
+ 	}
+ 
+@@ -682,6 +682,7 @@
+ 		enable = CHARGING_ENABLE_CMD_BIT;
+ 		break;
+ 	case POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE:
++	case POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE_AWAKE:
+ 		enable = 0;
+ 		break;
+ 	default:
+@@ -825,7 +826,8 @@
+ 	.name = "pmi8998_charger",
+ 	.type = POWER_SUPPLY_TYPE_USB,
+ 	.charge_behaviours = BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_AUTO) |
+-			    BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE),
++			    BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE) |
++			    BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE_AWAKE),
+ 	.usb_types = BIT(POWER_SUPPLY_USB_TYPE_SDP) |
+ 		     BIT(POWER_SUPPLY_USB_TYPE_CDP) |
+ 		     BIT(POWER_SUPPLY_USB_TYPE_DCP) |
+@@ -1007,7 +1009,7 @@
+ 	int float_voltage_uv;
+ 	int rc, irq;
+ 
+-	chip = devm_kzalloc_obj(&pdev->dev, *chip);
++	chip = devm_kzalloc(&pdev->dev, sizeof(*chip), GFP_KERNEL);
+ 	if (!chip)
+ 		return -ENOMEM;
+ 
+@@ -1054,7 +1056,7 @@
+ 	supply_config.drv_data = chip;
+ 	supply_config.fwnode = dev_fwnode(&pdev->dev);
+ 
+-	desc = devm_kzalloc_obj(chip->dev, *desc);
++	desc = devm_kzalloc(chip->dev, sizeof(smb_psy_desc), GFP_KERNEL);
+ 	if (!desc)
+ 		return -ENOMEM;
+ 	memcpy(desc, &smb_psy_desc, sizeof(smb_psy_desc));

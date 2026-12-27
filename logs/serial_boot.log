@@ -1,0 +1,234 @@
+﻿
+=== OPEN COM3 at 15:40:17.907 ===
+[init] =========== PERPETUA INIT ===========
+[init] kernel: Linux version 7.3.7 (root@<host>) (aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #12 SMP PREEMPT Sun Dec 20 13:05:40 CST 2026
+[init] model : OnePlus 6 
+[init] cmdline: rdinit=/init console=tty0 panic=0 clk_ignore_unused pd_ignore_unused
+/bin/sh: can't access tty; job control turned off
+~ # [6n[init] rescue shell on /dev/ttyGS0
+[init] ROOT MOUNTED: sda17 userdata
+[init] dri: card0 renderD128 
+[init] fstab /boot entry disabled
+[init] root account unlocked for console
+[init] early dmesg saved to /var/log/last-initramfs-early.log
+[init] root filesystem looks good
+[init] firmware bind-mounted from rootfs
+modprobe: unrecognized option: d
+BusyBox v1.36.1 (2025-11-23 14:32:18 UTC) multi-call binary.
+
+Usage: modprobe [-alrqvsDb] MODULE [SYMBOL=VALUE]...
+
+	-a	Load multiple MODULEs
+	-l	List (MODULE is a pattern)
+	-r	Remove MODULE (stacks) or do autoclean
+	-q	Quiet
+	-v	Verbose
+	-s	Log to syslog
+	-D	Show dependencies
+	-b	Apply blacklist to module names too
+[init] insmod reset-qcom-pdc: ok
+modprobe: unrecognized option: d
+BusyBox v1.36.1 (2025-11-23 14:32:18 UTC) multi-call binary.
+
+Usage: modprobe [-alrqvsDb] MODULE [SYMBOL=VALUE]...
+
+	-a	Load multiple MODULEs
+	-l	List (MODULE is a pattern)
+	-r	Remove MODULE (stacks) or do autoclean
+	-q	Quiet
+	-v	Verbose
+	-s	Log to syslog
+	-D	Show dependencies
+	-b	Apply blacklist to module names too
+[init] insmod qrtr-smd: ok
+modprobe: unrecognized option: d
+BusyBox v1.36.1 (2025-11-23 14:32:18 UTC) multi-call binary.
+
+Usage: modprobe [-alrqvsDb] MODULE [SYMBOL=VALUE]...
+
+	-a	Load multiple MODULEs
+	-l	List (MODULE is a pattern)
+	-r	Remove MODULE (stacks) or do autoclean
+	-q	Quiet
+	-v	Verbose
+	-s	Log to syslog
+	-D	Show dependencies
+	-b	Apply blacklist to module names too
+[init] insmod qcom_glink_smem: ok
+modprobe: unrecognized option: d
+BusyBox v1.36.1 (2025-11-23 14:32:18 UTC) multi-call binary.
+
+Usage: modprobe [-alrqvsDb] MODULE [SYMBOL=VALUE]...
+
+	-a	Load multiple MODULEs
+	-l	List (MODULE is a pattern)
+	-r	Remove MODULE (stacks) or do autoclean
+	-q	Quiet
+	-v	Verbose
+	-s	Log to syslog
+	-D	Show dependencies
+	-b	Apply blacklist to module names too
+[init] insmod qcom_common: ok
+modprobe: unrecognized option: d
+BusyBox v1.36.1 (2025-11-23 14:32:18 UTC) multi-call binary.
+
+Usage: modprobe [-alrqvsDb] MODULE [SYMBOL=VALUE]...
+
+	-a	Load multiple MODULEs
+	-l	List (MODULE is a pattern)
+	-r	Remove MODULE (stacks) or do autoclean
+	-q	Quiet
+	-v	Verbose
+	-s	Log to syslog
+	-D	Show dependencies
+	-b	Apply blacklist to module names too
+[init] insmod qcom_sysmon: ok
+modprobe: unrecognized option: d
+BusyBox v1.36.1 (2025-11-23 14:32:18 UTC) multi-call binary.
+
+Usage: modprobe [-alrqvsDb] MODULE [SYMBOL=VALUE]...
+
+	-a	Load multiple MODULEs
+	-l	List (MODULE is a pattern)
+	-r	Remove MODULE (stacks) or do autoclean
+	-q	Quiet
+	-v	Verbose
+	-s	Log to syslog
+	-D	Show dependencies
+	-b	Apply blacklist to module names too
+[init] insmod qcom_q6v5: ok
+modprobe: unrecognized option: d
+BusyBox v1.36.1 (2025-11-23 14:32:18 UTC) multi-call binary.
+
+Usage: modprobe [-alrqvsDb] MODULE [SYMBOL=VALUE]...
+
+	-a	Load multiple MODULEs
+	-l	List (MODULE is a pattern)
+	-r	Remove MODULE (stacks) or do autoclean
+	-q	Quiet
+	-v	Verbose
+	-s	Log to syslog
+	-D	Show dependencies
+	-b	Apply blacklist to module names too
+[init] insmod qcom_pil_info: ok
+modprobe: unrecognized option: d
+BusyBox v1.36.1 (2025-11-23 14:32:18 UTC) multi-call binary.
+
+Usage: modprobe [-alrqvsDb] MODULE [SYMBOL=VALUE]...
+
+	-a	Load multiple MODULEs
+	-l	List (MODULE is a pattern)
+	-r	Remove MODULE (stacks) or do autoclean
+	-q	Quiet
+	-v	Verbose
+	-s	Log to syslog
+	-D	Show dependencies
+	-b	Apply blacklist to module names too
+[init] insmod qmi_tmd: ok
+modprobe: unrecognized option: d
+BusyBox v1.36.1 (2025-11-23 14:32:18 UTC) multi-call binary.
+
+Usage: modprobe [-alrqvsDb] MODULE [SYMBOL=VALUE]...
+
+	-a	Load multiple MODULEs
+	-l	List (MODULE is a pattern)
+	-r	Remove MODULE (stacks) or do autoclean
+	-q	Quiet
+	-v	Verbose
+	-s	Log to syslog
+	-D	Show dependencies
+	-b	Apply blacklist to module names too
+[init] insmod qcom_q6v5_pas: ok
+modprobe: unrecognized option: d
+BusyBox v1.36.1 (2025-11-23 14:32:18 UTC) multi-call binary.
+
+Usage: modprobe [-alrqvsDb] MODULE [SYMBOL=VALUE]...
+
+	-a	Load multiple MODULEs
+	-l	List (MODULE is a pattern)
+	-r	Remove MODULE (stacks) or do autoclean
+	-q	Quiet
+	-v	Verbose
+	-s	Log to syslog
+	-D	Show dependencies
+	-b	Apply blacklist to module names too
+[init] insmod qcom_q6v5_adsp: ok
+modprobe: unrecognized option: d
+BusyBox v1.36.1 (2025-11-23 14:32:18 UTC) multi-call binary.
+
+Usage: modprobe [-alrqvsDb] MODULE [SYMBOL=VALUE]...
+
+	-a	Load multiple MODULEs
+	-l	List (MODULE is a pattern)
+	-r	Remove MODULE (stacks) or do autoclean
+	-q	Quiet
+	-v	Verbose
+	-s	Log to syslog
+	-D	Show dependencies
+	-b	Apply blacklist to module names too
+[init] insmod qcom_q6v5_mss: ok
+[init] slimbus ngd modprobe: ok
+[init] audio modprobe sdm845: ok
+insmod: can't insert '/lib/modules/7.3.7/extra/soundwire-bus.ko': File exists
+[init] audio insmod soundwire-bus: failed
+[init] audio insmod snd-soc-wcd-common: ok
+[init] audio insmod snd-soc-wcd-classh: ok
+[init] audio insmod snd-soc-wcd-mbhc: ok
+insmod: can't insert '/lib/modules/7.3.7/extra/snd-soc-rl6231.ko': File exists
+[init] audio insmod snd-soc-rl6231: failed
+insmod: can't insert '/lib/modules/7.3.7/extra/snd-soc-rt5663.ko': File exists
+[init] audio insmod snd-soc-rt5663: failed
+[init] audio insmod snd-soc-rt5682: ok
+insmod: can't insert '/lib/modules/7.3.7/extra/snd-soc-qcom-common.ko': File exists
+[init] audio insmod snd-soc-qcom-common: failed
+insmod: can't insert '/lib/modules/7.3.7/extra/snd-soc-qcom-sdw.ko': File exists
+[init] audio insmod snd-soc-qcom-sdw: failed
+[init] audio insmod snd-soc-max98927: ok
+[init] audio insmod snd-soc-wcd934x: ok
+insmod: can't insert '/lib/modules/7.3.7/extra/snd-soc-sdm845.ko': File exists
+[init] audio insmod snd-soc-sdm845: failed
+[    2.484728] platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@6: Adding to iommu group 18
+[    2.487290] platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@7: Adding to iommu group 19
+[    2.489860] platform remoteproc-cdsp:glink-edge:fastrpc:compute-cb@8: Adding to iommu group 20
+[    2.622740] qcom,fastrpc remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: no reserved DMA memory for FASTRPC
+[    2.624624] remoteproc remoteproc0: remote processor adsp is now up
+[    2.625037] platform remoteproc-adsp:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 21
+[    2.629559] platform remoteproc-adsp:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 22
+[    2.645973] PDR: Indication received from msm/adsp/audio_pd, state: 0x1fffffff, trans-id: 1
+[    2.647905] qcom,apr remoteproc-adsp:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:3
+[    2.649808] qcom,apr remoteproc-adsp:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:4
+[    2.653183] qcom,apr remoteproc-adsp:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:7
+[    2.655203] platform remoteproc-adsp:glink-edge:apr:service@7:dais: Adding to iommu group 23
+[    2.657768] qcom,apr remoteproc-adsp:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:8
+[    2.716033] qcom,fastrpc 5c00000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node fastrpc
+[    2.717959] remoteproc remoteproc2: remote processor slpi is now up
+[init] ath10k ko md5: 0ca403757cfb52119cc1b81edff4b01f
+[init] insmod ath10k_snoc: ok
+[    0.428288] platform 18800000.wifi: Adding to iommu group 9
+[    2.878579] [init] ath10k ko md5: 0ca403757cfb52119cc1b81edff4b01f
+[    2.887627] ath10k_snoc 18800000.wifi: early power on ok
+[    2.890161] [init] insmod ath10k_snoc: ok
+[init] bt insmod ecc: ok
+[init] bt insmod ecdh_generic: ok
+[init] bt insmod bluetooth: ok
+[init] bt insmod btbcm: ok
+[init] bt insmod btrtl: ok
+[init] bt insmod btqca: ok
+[init] bt insmod hci_uart: ok
+[init] bt insmod rfcomm: ok
+[init] bt insmod bnep: ok
+[init] bt insmod hidp: ok
+[init] modules copied to rootfs
+[init] enabled rmtfs.service
+[init] enabled tqftpserv.service
+[init] enabled bluetooth.service
+[init] op6-modem.service enabled
+[init] switch_root -> /newroot/sbin/init
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=baee7f2c6e544e44a41349e4286f69a9;user=root;hostname=OnePlus6;machineid=52224a8180bf4931b75a4d69bff24bec;bootid=afbef1eb32ce4bd991929999600f2c9b;pid=797;pidfdid=4161;comm=(agetty);servicename=serial-getty@ttyGS0.service;invocationid=b4f9c4601881461e810ac505b72485a2;type=service\P+q6E616D65\
+
+Arch Linux ARM 7.3.7 (ttyGS0)
+
+OnePlus6 login: root (????????????)
+
+
+]3008;start=b56bb47ae2f1435c9510fb218e850eb7;user=root;hostname=OnePlus6;machineid=52224a8180bf4931b75a4d69bff24bec;bootid=afbef1eb32ce4bd991929999600f2c9b;pid=797;pidfdid=4161;comm=login;targetuser=root;sessionid=3;type=session\]3008;start=a21e5860-362d-4fc1-88ee-18ee604d9c08;type=shell;machineid=52224a8180bf4931b75a4d69bff24bec;user=root;hostname=OnePlus6;bootid=afbef1eb-32ce-4bd9-9192-9999600f2c9b;pid=993;cwd=/root\[?2004h[root@OnePlus6 ~]# 

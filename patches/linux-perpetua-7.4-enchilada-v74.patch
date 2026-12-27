@@ -1,0 +1,347 @@
+From 4b8df075213a831cfe539fe91008daf9e1eba6f6 Mon Sep 17 00:00:00 2001
+From: szwusoari <szwusoari@users.noreply.github.com>
+Date: Sun, 27 Dec 2026 13:16:07 +0800
+Subject: [PATCH] enchilada: carry local 7.3.10 patches onto perpetua/v7.4
+
+---
+ .../boot/dts/qcom/sdm845-oneplus-common.dtsi  | 26 ++++++++-
+ .../dts/qcom/sdm845-oneplus-enchilada.dts     | 16 +-----
+ drivers/net/wireless/ath/ath10k/snoc.c        |  8 +++
+ drivers/power/supply/bq27xxx_battery.c        | 13 ++++-
+ drivers/power/supply/qcom_smbx.c              |  4 +-
+ sound/soc/codecs/wcd934x.c                    | 37 ++++++++++--
+ sound/soc/qcom/sdm845.c                       | 57 +++++++++++++++++--
+ 7 files changed, 130 insertions(+), 31 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
+index 1aa1b754d..22a95563e 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
+@@ -73,6 +73,19 @@ chosen {
+ 
+ 		stdout-path = "serial0:115200n8";
+ 
++		/* The first boot has no USB or serial: messages go to the screen. */
++		bootargs = "rdinit=/init console=tty0 panic=0 clk_ignore_unused pd_ignore_unused";
++
++		fdt-handoff {
++			/*
++			 * The board tree the bootloader passes, captured from the
++			 * running device. Its root is the SoC's MTP tree whatever
++			 * the board, which the board-id names.
++			 */
++			stock-compatible = "qcom,sdm845-mtp", "qcom,sdm845";
++			keep-initrd;
++		};
++
+ 		framebuffer: framebuffer {
+ 			compatible = "simple-framebuffer";
+ 			memory-region = <&cont_splash_mem>;
+@@ -235,9 +248,6 @@ panel_vddi_poc_1p8: panel-vddi-poc-regulator {
+ 	wcn3990-pmu {
+ 		compatible = "qcom,wcn3990-pmu";
+ 
+-		pinctrl-0 = <&sw_ctrl_default>;
+-		pinctrl-names = "default";
+-
+ 		vddio-supply = <&vreg_s4a_1p8>;
+ 		vddxo-supply = <&vreg_l7a_1p8>;
+ 		vddrf-supply = <&vreg_l17a_1p3>;
+@@ -249,22 +259,27 @@ wcn3990-pmu {
+ 		regulators {
+ 			vreg_pmu_io: ldo0 {
+ 				regulator-name = "vreg_pmu_io";
++			regulator-always-on;
+ 			};
+ 
+ 			vreg_pmu_xo: ldo1 {
+ 				regulator-name = "vreg_pmu_xo";
++			regulator-always-on;
+ 			};
+ 
+ 			vreg_pmu_rf: ldo2 {
+ 				regulator-name = "vreg_pmu_rf";
++			regulator-always-on;
+ 			};
+ 
+ 			vreg_pmu_ch0: ldo3 {
+ 				regulator-name = "vreg_pmu_ch0";
++			regulator-always-on;
+ 			};
+ 
+ 			vreg_pmu_ch1: ldo4 {
+ 				regulator-name = "vreg_pmu_ch1";
++			regulator-always-on;
+ 			};
+ 		};
+ 	};
+@@ -411,6 +426,11 @@ vreg_l28a_3p0: ldo28 {
+ 			regulator-max-microvolt = <3008000>;
+ 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+ 		};
++
++		vreg_lvs1_1p8: lvs1 {
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++		};
+ 	};
+ 
+ 	regulators-1 {
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts b/arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts
+index 3836238d6..cdbeda122 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts
++++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts
+@@ -15,25 +15,11 @@ / {
+ 	compatible = "oneplus,enchilada", "qcom,sdm845";
+ 	qcom,board-id = <8 0 17819 22>;
+ 
+-	chosen {
+-		/* The first boot has no USB or serial: messages go to the screen. */
+-		bootargs = "rdinit=/init console=tty0 panic=0 clk_ignore_unused pd_ignore_unused";
+-
+-		fdt-handoff {
+-			/*
+-			 * The bootloader passes its own MTP based tree whatever the
+-			 * board. Its command line names the board, so match on that.
+-			 */
+-			stock-compatible = "qcom,sdm845-mtp", "qcom,sdm845";
+-			stock-bootargs = "androidboot.project_codename=enchilada";
+-			keep-initrd;
+-		};
+-	};
+-
+ 	battery: battery {
+ 		compatible = "simple-battery";
+ 
+ 		charge-full-design-microamp-hours = <3300000>;
++		energy-full-design-microwatt-hours = <12700000>;
+ 		voltage-min-design-microvolt = <3400000>;
+ 		voltage-max-design-microvolt = <4400000>;
+ 
+diff --git a/drivers/net/wireless/ath/ath10k/snoc.c b/drivers/net/wireless/ath/ath10k/snoc.c
+index b5061f7a1..0d404032b 100644
+--- a/drivers/net/wireless/ath/ath10k/snoc.c
++++ b/drivers/net/wireless/ath/ath10k/snoc.c
+@@ -1865,6 +1865,14 @@ static int ath10k_snoc_probe(struct platform_device *pdev)
+ 		goto err_free_irq;
+ 	}
+ 
++	/* WCN3990 must be powered before WLFW can answer; the in-tree path
++	 * only powers it after the ROM reported FW_READY. */
++	ret = ath10k_hw_power_on(ar);
++	if (ret)
++		ath10k_warn(ar, "early power on failed: %d\n", ret);
++	else
++		ath10k_info(ar, "early power on ok\n");
++
+ 	ret = ath10k_qmi_init(ar, msa_size);
+ 	if (ret) {
+ 		ath10k_warn(ar, "failed to register wlfw qmi client: %d\n", ret);
+diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq27xxx_battery.c
+index b6110940f..517b4bb1f 100644
+--- a/drivers/power/supply/bq27xxx_battery.c
++++ b/drivers/power/supply/bq27xxx_battery.c
+@@ -1912,7 +1912,18 @@ static int bq27xxx_battery_current_and_status(
+ 		val_curr->intval = curr;
+ 
+ 	if (val_status) {
+-		if (bq27xxx_battery_is_full(di, flags))
++		/*
++		 * The gauge on the OnePlus 6 reports FULL as soon as the
++		 * charger terminates the charge cycle, while the phone is
++		 * still on external power.  Userspace then renders the
++		 * battery as discharging, so report CHARGING for as long as
++		 * a supply is present and only fall back to FULL when the
++		 * gauge says so and no external power is connected.
++		 */
++		if (bq27xxx_battery_is_full(di, flags) &&
++		    power_supply_is_system_supplied())
++			val_status->intval = POWER_SUPPLY_STATUS_CHARGING;
++		else if (bq27xxx_battery_is_full(di, flags))
+ 			val_status->intval = POWER_SUPPLY_STATUS_FULL;
+ 		else if (curr > 0)
+ 			val_status->intval = POWER_SUPPLY_STATUS_CHARGING;
+diff --git a/drivers/power/supply/qcom_smbx.c b/drivers/power/supply/qcom_smbx.c
+index 6a7bd533c..bdd455ea4 100644
+--- a/drivers/power/supply/qcom_smbx.c
++++ b/drivers/power/supply/qcom_smbx.c
+@@ -682,6 +682,7 @@ static int smb_set_prop_charge_behaviour(struct smb_chip *chip, int val)
+ 		enable = CHARGING_ENABLE_CMD_BIT;
+ 		break;
+ 	case POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE:
++	case POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE_AWAKE:
+ 		enable = 0;
+ 		break;
+ 	default:
+@@ -825,7 +826,8 @@ static const struct power_supply_desc smb_psy_desc = {
+ 	.name = "pmi8998_charger",
+ 	.type = POWER_SUPPLY_TYPE_USB,
+ 	.charge_behaviours = BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_AUTO) |
+-			    BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE),
++			    BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE) |
++			    BIT(POWER_SUPPLY_CHARGE_BEHAVIOUR_INHIBIT_CHARGE_AWAKE),
+ 	.usb_types = BIT(POWER_SUPPLY_USB_TYPE_SDP) |
+ 		     BIT(POWER_SUPPLY_USB_TYPE_CDP) |
+ 		     BIT(POWER_SUPPLY_USB_TYPE_DCP) |
+diff --git a/sound/soc/codecs/wcd934x.c b/sound/soc/codecs/wcd934x.c
+index 967a2e949..d851a9c3e 100644
+--- a/sound/soc/codecs/wcd934x.c
++++ b/sound/soc/codecs/wcd934x.c
+@@ -85,10 +85,10 @@
+ #define WCD934X_INVALID_ADC_MUX		9
+ 
+ #define WCD934X_SLIM_RX_CH(p) \
+-	{.port = p + WCD934X_RX_START, .shift = p,}
++	{.ch_num = 144 + (p), .port = p + WCD934X_RX_START, .shift = p,}
+ 
+ #define WCD934X_SLIM_TX_CH(p) \
+-	{.port = p, .shift = p,}
++	{.ch_num = 128 + (p), .port = p, .shift = p,}
+ 
+ /* Feature masks to distinguish codec version */
+ #define DSD_DISABLED_MASK   0
+@@ -3326,8 +3326,18 @@ static int slim_rx_mux_put(struct snd_kcontrol *kc,
+ 			list_add_tail(&wcd->rx_chs[port_id].list,
+ 				      &wcd->dai[aif_id].slim_ch_list);
+ 		} else {
+-			dev_err(wcd->dev ,"SLIM_RX%d PORT is busy\n", port_id);
+-			return 0;
++			bool ok = false;
++
++			list_for_each_entry(ch, &wcd->dai[aif_id].slim_ch_list, list) {
++				if (ch->port == port_id + WCD934X_RX_START) {
++					ok = true;
++					break;
++				}
++			}
++			if (!ok) {
++				dev_err(wcd->dev, "SLIM_RX%d PORT is busy\n", port_id);
++				return 0;
++			}
+ 		}
+ 		break;
+ 
+@@ -5756,6 +5766,19 @@ static const struct snd_soc_dapm_route wcd934x_audio_map[] = {
+ 
+ 	{"SRC0", NULL, "IIR0"},
+ 	{"SRC1", NULL, "IIR1"},
++
++	/*
++	 * The codec master clock and analog bias are only wired to the
++	 * playback path through RX_BIAS.  A capture-only stream (no active
++	 * playback) would leave the ADCs/decimators unclocked and deliver
++	 * all-zero data.  Keep them supplied while any capture AIF is active.
++	 */
++	{"AIF1 CAP", NULL, "MCLK"},
++	{"AIF2 CAP", NULL, "MCLK"},
++	{"AIF3 CAP", NULL, "MCLK"},
++	{"AIF1 CAP", NULL, "RX_BIAS"},
++	{"AIF2 CAP", NULL, "RX_BIAS"},
++	{"AIF3 CAP", NULL, "RX_BIAS"},
+ };
+ 
+ static int wcd934x_codec_set_jack(struct snd_soc_component *comp,
+@@ -5845,7 +5868,7 @@ static int wcd934x_codec_probe(struct platform_device *pdev)
+ 	struct device *dev = &pdev->dev;
+ 	struct wcd934x_ddata *data = dev_get_drvdata(dev->parent);
+ 	struct wcd934x_codec *wcd;
+-	int ret, irq;
++	int ret, irq, i;
+ 
+ 	wcd = devm_kzalloc_obj(dev, *wcd);
+ 	if (!wcd)
+@@ -5874,6 +5897,10 @@ static int wcd934x_codec_probe(struct platform_device *pdev)
+ 			   WCD934X_CODEC_RPM_CLK_MCLK_CFG_9P6MHZ);
+ 	memcpy(wcd->rx_chs, wcd934x_rx_chs, sizeof(wcd934x_rx_chs));
+ 	memcpy(wcd->tx_chs, wcd934x_tx_chs, sizeof(wcd934x_tx_chs));
++	for (i = 0; i < WCD934X_RX_MAX; i++)
++		INIT_LIST_HEAD(&wcd->rx_chs[i].list);
++	for (i = 0; i < WCD934X_TX_MAX; i++)
++		INIT_LIST_HEAD(&wcd->tx_chs[i].list);
+ 
+ 	irq = regmap_irq_get_virq(data->irq_data, WCD934X_IRQ_SLIMBUS);
+ 	if (irq < 0)
+diff --git a/sound/soc/qcom/sdm845.c b/sound/soc/qcom/sdm845.c
+index 0fa2fa620..a2432d986 100644
+--- a/sound/soc/qcom/sdm845.c
++++ b/sound/soc/qcom/sdm845.c
+@@ -70,6 +70,41 @@ static int sdm845_slim_snd_hw_params(struct snd_pcm_substream *substream,
+ 	u32 rx_ch_cnt = 0, tx_ch_cnt = 0;
+ 	int ret = 0, i;
+ 
++	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE) {
++		for_each_rtd_codec_dais(rtd, i, codec_dai) {
++			ret = snd_soc_dai_get_channel_map(codec_dai,
++					&tx_ch_cnt, tx_ch, &rx_ch_cnt, rx_ch);
++			if (ret != 0 && ret != -ENOTSUPP) {
++				pr_err("failed to get codec chan map, err:%d\n", ret);
++				return ret;
++			}
++			if (ret == -ENOTSUPP)
++				continue;
++
++			if (tx_ch_cnt) {
++				ret = snd_soc_dai_set_channel_map(cpu_dai,
++						tx_ch_cnt, tx_ch, 0, NULL);
++				if (ret != 0 && ret != -ENOTSUPP) {
++					dev_err(rtd->dev, "failed to set cpu chan map, err:%d\n", ret);
++					return ret;
++				}
++			}
++		}
++
++		/* ACP probes the capture PCM before any UCM device enables a
++		 * SLIM TX mixer; the codec map is empty then.  Fall back to
++		 * TX7 (main microphone, SLIM channel 135) so the open works. */
++		if (!tx_ch_cnt) {
++			tx_ch[0] = 135;
++			ret = snd_soc_dai_set_channel_map(cpu_dai, 1, tx_ch, 0, NULL);
++			if (ret != 0 && ret != -ENOTSUPP) {
++				dev_err(rtd->dev, "failed to set cpu chan map, err:%d\n", ret);
++				return ret;
++			}
++		}
++		return 0;
++	}
++
+ 	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+ 		ret = snd_soc_dai_get_channel_map(codec_dai,
+ 				&tx_ch_cnt, tx_ch, &rx_ch_cnt, rx_ch);
+@@ -82,18 +117,28 @@ static int sdm845_slim_snd_hw_params(struct snd_pcm_substream *substream,
+ 			continue;
+ 		}
+ 
+-		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
+-			ret = snd_soc_dai_set_channel_map(cpu_dai, 0, NULL,
+-							  rx_ch_cnt, rx_ch);
+-		else
+-			ret = snd_soc_dai_set_channel_map(cpu_dai, tx_ch_cnt,
+-							  tx_ch, 0, NULL);
++		ret = snd_soc_dai_set_channel_map(cpu_dai, 0, NULL,
++						  rx_ch_cnt, rx_ch);
+ 		if (ret != 0 && ret != -ENOTSUPP) {
+ 			dev_err(rtd->dev, "failed to set cpu chan map, err:%d\n", ret);
+ 			return ret;
+ 		}
+ 	}
+ 
++	/* Keep the SLIM RX path usable even when the codec channel map is
++	 * empty (e.g. MCLK-only routes at boot). */
++	if (!rx_ch_cnt) {
++		rx_ch[0] = 144;
++		rx_ch[1] = 145;
++		rx_ch_cnt = 2;
++		ret = snd_soc_dai_set_channel_map(cpu_dai, 0, NULL,
++						  rx_ch_cnt, rx_ch);
++		if (ret != 0 && ret != -ENOTSUPP) {
++			dev_err(rtd->dev, "failed to set fallback cpu chan map, err:%d\n", ret);
++			return ret;
++		}
++	}
++
+ 	return 0;
+ }
+ 
+-- 
+2.43.0
+
